@@ -11,12 +11,16 @@ colors:
   action-hover: "oklch(32% 0.15 262)"
   on-action: "oklch(99% 0 0)"
   ok: "oklch(42% 0.12 150)"
-  ok-surface: "oklch(95.5% 0.035 150)"
   bad: "oklch(45% 0.18 27)"
-  bad-surface: "oklch(95.5% 0.03 25)"
   warn: "oklch(46% 0.11 65)"
-  warn-surface: "oklch(96% 0.045 85)"
+  ok-fill: "oklch(42% 0.12 150)"
+  bad-fill: "oklch(45% 0.18 27)"
+  warn-fill: "oklch(46% 0.11 65)"
+  neutral-fill: "oklch(42% 0.02 255)"
   on-status: "oklch(99% 0 0)"
+  print-ink: "#000000"
+  print-ink-soft: "#222222"
+  print-paper: "#ffffff"
 typography:
   display:
     fontFamily: "system-ui, sans-serif"
@@ -73,47 +77,31 @@ components:
     textColor: "{colors.text}"
     rounded: "{rounded.md}"
     padding: "1rem"
-  check-card-pass:
-    backgroundColor: "{colors.ok-surface}"
+  check-card:
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.text}"
     rounded: "{rounded.md}"
     padding: "0.75rem 1rem"
-  check-card-error:
-    backgroundColor: "{colors.bad-surface}"
+  verdict:
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.text}"
-    rounded: "{rounded.md}"
-    padding: "0.75rem 1rem"
-  check-card-warning:
-    backgroundColor: "{colors.warn-surface}"
-    textColor: "{colors.text}"
-    rounded: "{rounded.md}"
-    padding: "0.75rem 1rem"
-  verdict-approved:
-    backgroundColor: "{colors.ok-surface}"
-    textColor: "{colors.ok}"
-    typography: "{typography.label}"
-    rounded: "{rounded.md}"
-    padding: "1rem"
-  verdict-rejected:
-    backgroundColor: "{colors.bad-surface}"
-    textColor: "{colors.bad}"
     typography: "{typography.label}"
     rounded: "{rounded.md}"
     padding: "1rem"
   status-tag-ok:
-    backgroundColor: "{colors.ok}"
+    backgroundColor: "{colors.ok-fill}"
     textColor: "{colors.on-status}"
     typography: "{typography.label}"
     rounded: "{rounded.sm}"
     padding: "0 0.5rem"
   status-tag-error:
-    backgroundColor: "{colors.bad}"
+    backgroundColor: "{colors.bad-fill}"
     textColor: "{colors.on-status}"
     typography: "{typography.label}"
     rounded: "{rounded.sm}"
     padding: "0 0.5rem"
   status-tag-warning:
-    backgroundColor: "{colors.warn}"
+    backgroundColor: "{colors.warn-fill}"
     textColor: "{colors.on-status}"
     typography: "{typography.label}"
     rounded: "{rounded.sm}"
@@ -132,14 +120,14 @@ Es un sistema de herramienta (modo Operar): el contenido manda y el color signif
 
 **Key Characteristics:**
 - Una columna de lectura centrada, con la tarea (subir y verificar) arriba y el informe debajo.
-- Un solo color de acción (azul) y tres tonos de estado (verde, ámbar, rojo) con fondo tintado.
+- Un solo color de acción (azul) y tres tonos de estado (verde, ámbar, rojo) que viven solo en el sello y en un borde fino.
 - Todo estado lleva texto además de color; nunca solo color.
-- Superficies planas: la jerarquía sale de bordes, fondos tintados y tamaño, no de sombras.
+- Superficies planas y neutras: la jerarquía sale de bordes, sellos y tamaño, no de sombras ni de fondos de color.
 - Tema claro y oscuro compuestos aparte, y una versión de impresión en blanco y negro.
 
 ## Colors
 
-Una paleta fría y azulada para la estructura, con el azul reservado a la acción y al foco, y tres tonos semánticos de estado. Los valores están en OKLCH, que es la fuente normativa del proyecto.
+Una paleta fría y azulada para la estructura, con el azul reservado a la acción y al foco, y tres tonos semánticos de estado. Las tarjetas y el veredicto son neutros: el color de estado aparece solo en el sello y en el borde. Los valores están en OKLCH, que es la fuente normativa del proyecto.
 
 ### Primary
 - **Azul de Sello** (`oklch(38% 0.15 262)`): el botón "Verificar documento", el anillo de foco, la selección de texto y el color de acento de los controles del navegador. Su contraste con el lienzo es de 10:1.
@@ -154,12 +142,14 @@ Una paleta fría y azulada para la estructura, con el azul reservado a la acció
 - **Línea de Regla** (`oklch(52% 0.03 255)`): bordes del formulario y de los controles; 5.3:1.
 
 ### Semantic (estados)
-- **Verde de Aprobado** (`oklch(42% 0.12 150)`) sobre **Fondo Aprobado** (`oklch(95.5% 0.035 150)`): criterios que cumplen y veredicto aprobado.
-- **Rojo de Rechazo** (`oklch(45% 0.18 27)`) sobre **Fondo Rechazo** (`oklch(95.5% 0.03 25)`): errores, veredicto no aprobado y mensajes de error.
-- **Ámbar de Advertencia** (`oklch(46% 0.11 65)`) sobre **Fondo Advertencia** (`oklch(96% 0.045 85)`): advertencias que no bloquean.
-- **Blanco de Estado** (`oklch(99% 0 0)`): texto sobre las etiquetas de estado.
+Cada estado tiene una "tinta" (borde y texto de error sobre el lienzo) y un "relleno" (el sello). Las tarjetas y el veredicto no llevan fondo de color.
+- **Verde de Aprobado** (`oklch(42% 0.12 150)`): borde de los criterios que cumplen y del veredicto aprobado; relleno del sello "Cumple" (`ok-fill`).
+- **Rojo de Rechazo** (`oklch(45% 0.18 27)`): borde de los errores y del veredicto no aprobado, y texto de los mensajes de error; relleno del sello (`bad-fill`).
+- **Ámbar de Advertencia** (`oklch(46% 0.11 65)`): borde de las advertencias que no bloquean; relleno del sello (`warn-fill`).
+- **Gris de "No aplica"** (`oklch(42% 0.02 255)`, `neutral-fill`): sello de los criterios que no aplican.
+- **Blanco de Estado** (`oklch(99% 0 0)`): texto sobre todos los sellos, en ambos temas.
 
-**Tema oscuro.** Se activa con `prefers-color-scheme: dark` y reasigna los mismos roles, compuesto aparte y no invertido: lienzo `oklch(18% 0.012 255)`, superficie `oklch(23.5% 0.016 255)`, texto `oklch(94% 0.01 255)`, acción `oklch(74% 0.12 255)` con texto oscuro sobre ella, y estados claros sobre fondos oscuros tintados. En impresión, todos los roles pasan a negro sobre blanco.
+**Tema oscuro.** Se activa con `prefers-color-scheme: dark` y reasigna los mismos roles, compuesto aparte y no invertido: lienzo `oklch(18% 0.012 255)`, superficie `oklch(23.5% 0.016 255)`, texto `oklch(94% 0.01 255)`. La acción pasa a un azul más profundo `oklch(55% 0.16 262)` con texto blanco (4.8:1) y el foco a un azul claro `oklch(75% 0.12 255)`. Las tintas de estado se aclaran para leerse sobre el fondo oscuro (verde `oklch(74% 0.13 150)`, rojo `oklch(74% 0.14 27)`, ámbar `oklch(78% 0.12 80)`) y los sellos usan rellenos más profundos con texto blanco. En impresión, todos los roles pasan a tinta negra (`print-ink`, con `print-ink-soft` para el texto secundario) sobre papel blanco (`print-paper`), y el estado se distingue por el texto del sello.
 
 ### Named Rules
 **La Regla del Sello.** Ningún estado se comunica solo con color: cada tono de estado va acompañado de una etiqueta con texto ("Cumple", "No cumple (error)", "No cumple (advertencia)").
@@ -193,7 +183,7 @@ Comportamiento responsive: por debajo de 30rem la etiqueta de estado pasa sobre 
 
 ## Elevation & Depth
 
-El sistema es plano: no usa sombras. La profundidad se transmite con tres recursos: bordes (1px en las tarjetas, 2px en el formulario, 3px en el veredicto), fondos tintados por estado y el contraste de tamaño y peso. El veredicto lleva el borde más grueso para ser lo primero que se lee.
+El sistema es plano: no usa sombras ni fondos de color. La profundidad se transmite con tres recursos: bordes (1px en las tarjetas, 2px en el formulario, 3px en el veredicto), el sello de estado y el contraste de tamaño y peso. El veredicto lleva el borde más grueso para ser lo primero que se lee.
 
 ### Named Rules
 **La Regla Plana.** Las superficies son planas en reposo y no hay sombras; la única respuesta a un estado de interacción es un cambio de color en el botón y el anillo de foco.
@@ -210,23 +200,23 @@ Cada componente es un elemento de un acta: sobrio, nombrado y sin adorno.
 - **Shape:** esquina suave de 0.35rem, borde de 2px del mismo color que el fondo.
 - **Primary:** fondo Azul de Sello, texto Blanco de Tinta en negrita, relleno de 0.6rem; mide 52 px de alto y 14rem de ancho mínimo en pantallas anchas.
 - **Hover / Active:** el fondo pasa a Azul de Sello Profundo; el hover solo actúa en dispositivos con puntero, y el estado activo responde al toque.
-- **Focus:** contorno de 3px en el azul de acción con 3px de separación.
+- **Focus:** contorno de 3px en el azul de foco (el de acción en claro, un azul más claro en oscuro) con 3px de separación.
 - **Busy / Disabled:** durante el análisis el texto cambia a "Analizando…" y el botón queda con `aria-disabled` al 60 % de opacidad, sin perder el foco.
 
 ### Status Tags (sellos de estado)
-- **Style:** pastilla de texto en negrita con el tono de estado como fondo y Blanco de Estado como texto (en oscuro, texto oscuro sobre tono claro); radio de 0.35rem; relleno horizontal de 0.5rem.
+- **Style:** pastilla de texto en negrita con el relleno del estado como fondo y Blanco de Estado como texto (también en oscuro, con rellenos más profundos); radio de 0.35rem; relleno horizontal de 0.5rem.
 - **Variants:** "Cumple" (verde), "No cumple (error)" (rojo), "No cumple (advertencia)" (ámbar); los criterios que no aplican llevan un sello neutro en Tinta Secundaria.
 - **Mobile:** el sello se coloca sobre el título, no a su lado.
 
 ### Cards / Containers
 - **Corner Style:** 0.5rem.
-- **Background:** el fondo tintado del estado (aprobado, error, advertencia) o la Superficie de Acta para "No aplica".
-- **Border:** 1px en el tono del estado; sin borde lateral de color.
+- **Background:** la Superficie de Acta, neutra, para todos los estados.
+- **Border:** 1px en la tinta del estado (verde, rojo o ámbar; gris para "No aplica"); sin borde lateral de color.
 - **Internal Padding:** 0.75rem 1rem (0.75rem en móvil); texto con medida máxima de 70ch.
 - **Contenido:** sello y título, mensaje, páginas afectadas si las hay, "Cómo corregirlo" y, al final, la referencia WCAG en pequeño.
 
 ### Verdict
-- **Style:** bloque de 3px de borde en el tono de estado, fondo tintado y texto en negrita en ese mismo tono, con el resumen completo ("Documento NO APROBADO: se encontraron 2 errores y 1 advertencia…").
+- **Style:** bloque de 3px de borde en la tinta del estado, fondo neutro y texto en negrita de color Tinta, con el resumen completo ("Documento NO APROBADO: se encontraron 2 errores y 1 advertencia…").
 
 ### Inputs / Fields
 - **Style:** el selector de archivo nativo con el botón temado (fondo de lienzo, borde de 2px en Línea de Regla, radio 0.35rem), dentro de un panel de Superficie de Acta con borde de 2px y radio 0.5rem.
@@ -241,6 +231,7 @@ No hay navegación. Existe un enlace "Ir al resultado" que solo aparece mientras
 ### Do:
 - **Do** acompañar cada estado con una palabra: "Cumple", "No cumple (error)", "No cumple (advertencia)".
 - **Do** reservar el azul de acción (`oklch(38% 0.15 262)`) para la acción principal, el foco y la selección.
+- **Do** dejar las tarjetas y el veredicto en fondo neutro; el color de estado va en el sello y en el borde.
 - **Do** mantener el contraste de texto en AA o más (hoy el mínimo medido es de 6.8:1) y el del foco en 3:1 o más.
 - **Do** definir todo color mediante los tokens de rol y reasignarlos por tema; nunca escribir un color suelto.
 - **Do** usar los dos radios (0.5rem y 0.35rem) y la escala de espaciado de 0.5 a 2rem.
@@ -250,6 +241,7 @@ No hay navegación. Existe un enlace "Ir al resultado" que solo aparece mientras
 - **Don't** usar iconos ni emojis para comunicar el estado; el estado se dice con palabras (decisión confirmada).
 - **Don't** usar color como única señal de un estado.
 - **Don't** añadir sombras ni degradados; el sistema es plano.
+- **Don't** teñir el fondo de las tarjetas con el color del estado: en oscuro se vuelve marrón o vino y pesa.
 - **Don't** poner un borde lateral de color mayor a 1px en tarjetas, listas o alertas.
 - **Don't** usar texto menor a 0.9rem ni títulos de criterio menores que el cuerpo.
 - **Don't** hacer el botón una barra de ancho completo en pantallas anchas.

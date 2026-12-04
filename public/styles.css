@@ -13,12 +13,14 @@
   --on-action: oklch(99% 0 0);
   --focus: var(--action);
 
+  /* Estado: "tinta" para bordes y texto sobre el lienzo; "fill" para el sello. */
   --ok: oklch(42% 0.12 150);
-  --ok-bg: oklch(95.5% 0.035 150);
   --bad: oklch(45% 0.18 27);
-  --bad-bg: oklch(95.5% 0.03 25);
   --warn: oklch(46% 0.11 65);
-  --warn-bg: oklch(96% 0.045 85);
+  --ok-fill: oklch(42% 0.12 150);
+  --bad-fill: oklch(45% 0.18 27);
+  --warn-fill: oklch(46% 0.11 65);
+  --neutral-fill: oklch(42% 0.02 255);
   --on-status: oklch(99% 0 0);
 
   --radius: .5rem;
@@ -34,17 +36,18 @@
     --text-2: oklch(78% 0.015 255);
     --line: oklch(62% 0.03 255);
 
-    --action: oklch(74% 0.12 255);
-    --action-hover: oklch(80% 0.11 255);
-    --on-action: oklch(18% 0.02 255);
+    --action: oklch(55% 0.16 262);
+    --action-hover: oklch(50% 0.16 262);
+    --on-action: oklch(99% 0 0);
+    --focus: oklch(75% 0.12 255);
 
-    --ok: oklch(78% 0.14 150);
-    --ok-bg: oklch(27% 0.05 150);
-    --bad: oklch(76% 0.14 25);
-    --bad-bg: oklch(27% 0.06 25);
-    --warn: oklch(80% 0.12 80);
-    --warn-bg: oklch(28% 0.05 80);
-    --on-status: oklch(16% 0.02 255);
+    --ok: oklch(74% 0.13 150);
+    --bad: oklch(74% 0.14 27);
+    --warn: oklch(78% 0.12 80);
+    --ok-fill: oklch(46% 0.12 150);
+    --bad-fill: oklch(50% 0.17 27);
+    --warn-fill: oklch(50% 0.11 70);
+    --neutral-fill: oklch(48% 0.02 255);
   }
 }
 
@@ -73,21 +76,21 @@ button[aria-disabled=true] { opacity: .6; cursor: progress; }
 .loading { margin: 0; color: var(--text-2); }
 footer p { margin-top: 2rem; font-size: .9rem; color: var(--text-2); }
 
-.verdict { padding: 1rem; border-radius: var(--radius); border: 3px solid var(--tone); background: var(--tone-bg); color: var(--tone); font-weight: 700; }
-.verdict.approved { --tone: var(--ok); --tone-bg: var(--ok-bg); }
-.verdict.rejected { --tone: var(--bad); --tone-bg: var(--bad-bg); }
+.verdict { padding: 1rem; border-radius: var(--radius); border: 3px solid var(--tone); background: var(--surface); color: var(--text); font-weight: 700; }
+.verdict.approved { --tone: var(--ok); }
+.verdict.rejected { --tone: var(--bad); }
 
 ul.checks { list-style: none; padding: 0; }
-ul.checks li { --tone: var(--text-2); --tone-bg: var(--surface); border: 1px solid var(--tone); border-radius: var(--radius); padding: .75rem 1rem; margin: .75rem 0; background: var(--tone-bg); }
-ul.checks li.pass { --tone: var(--ok); --tone-bg: var(--ok-bg); }
-ul.checks li.fail.error { --tone: var(--bad); --tone-bg: var(--bad-bg); }
-ul.checks li.fail.warning { --tone: var(--warn); --tone-bg: var(--warn-bg); }
+ul.checks li { --tone: var(--line); --fill: var(--neutral-fill); border: 1px solid var(--tone); border-radius: var(--radius); padding: .75rem 1rem; margin: .75rem 0; background: var(--surface); }
+ul.checks li.pass { --tone: var(--ok); --fill: var(--ok-fill); }
+ul.checks li.fail.error { --tone: var(--bad); --fill: var(--bad-fill); }
+ul.checks li.fail.warning { --tone: var(--warn); --fill: var(--warn-fill); }
 h3 { margin: 0 0 .5rem; font-size: 1.125rem; line-height: 1.4; }
 .titulo { font-weight: 700; }
 .meta { margin: 0 0 1rem; font-size: .9rem; color: var(--text-2); }
 ul.checks li p { margin: .5rem 0 0; max-width: var(--measure); }
 ul.checks li p.ref { font-size: .9rem; color: var(--text-2); }
-.tag { display: inline-block; padding: 0 .5rem; border-radius: var(--radius-sm); background: var(--tone); color: var(--on-status); font-weight: 700; }
+.tag { display: inline-block; padding: 0 .5rem; border-radius: var(--radius-sm); background: var(--fill); color: var(--on-status); font-weight: 700; }
 .error-msg { color: var(--bad); font-weight: 700; margin: 0; }
 
 /* Pantallas anchas: el formulario no se estira como una barra de 800 px. */
@@ -106,7 +109,7 @@ ul.checks li p.ref { font-size: .9rem; color: var(--text-2); }
 
 /* Impresión y "guardar como PDF": informe en blanco y negro, sin controles. */
 @media print {
-  :root { color-scheme: light; --canvas: #fff; --surface: #fff; --text: #000; --text-2: #222; --line: #000; --ok: #000; --bad: #000; --warn: #000; --ok-bg: #fff; --bad-bg: #fff; --warn-bg: #fff; --on-status: #000; --action: #000; }
+  :root { color-scheme: light; --canvas: #fff; --surface: #fff; --text: #000; --text-2: #222; --line: #000; --ok: #000; --bad: #000; --warn: #000; --on-status: #000; --action: #000; }
   body { max-width: none; padding: 0; font-size: 11pt; background: #fff; }
   form, .skip, footer, header p, #estado { display: none !important; }
   .tag { background: none; border: 1.5px solid #000; }

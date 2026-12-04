@@ -88,7 +88,7 @@
         "role": "primary",
         "displayName": "Azul de Sello",
         "canonical": "oklch(38% 0.15 262)",
-        "dark": "oklch(74% 0.12 255)",
+        "dark": "oklch(55% 0.16 262)",
         "tonalRamp": [
           "oklch(15% 0.052 262)",
           "oklch(26% 0.150 262)",
@@ -104,7 +104,7 @@
         "role": "primary",
         "displayName": "Azul de Sello Profundo",
         "canonical": "oklch(32% 0.15 262)",
-        "dark": "oklch(80% 0.11 255)",
+        "dark": "oklch(50% 0.16 262)",
         "tonalRamp": [
           "oklch(15% 0.052 262)",
           "oklch(26% 0.150 262)",
@@ -120,7 +120,7 @@
         "role": "semantic",
         "displayName": "Verde de Aprobado",
         "canonical": "oklch(42% 0.12 150)",
-        "dark": "oklch(78% 0.14 150)",
+        "dark": "oklch(74% 0.13 150)",
         "tonalRamp": [
           "oklch(15% 0.042 150)",
           "oklch(26% 0.120 150)",
@@ -136,7 +136,7 @@
         "role": "semantic",
         "displayName": "Rojo de Rechazo",
         "canonical": "oklch(45% 0.18 27)",
-        "dark": "oklch(76% 0.14 25)",
+        "dark": "oklch(74% 0.14 27)",
         "tonalRamp": [
           "oklch(15% 0.063 27)",
           "oklch(26% 0.180 27)",
@@ -152,7 +152,7 @@
         "role": "semantic",
         "displayName": "Ámbar de Advertencia",
         "canonical": "oklch(46% 0.11 65)",
-        "dark": "oklch(80% 0.12 80)",
+        "dark": "oklch(78% 0.12 80)",
         "tonalRamp": [
           "oklch(15% 0.038 65)",
           "oklch(26% 0.110 65)",
@@ -162,6 +162,115 @@
           "oklch(72% 0.110 65)",
           "oklch(84% 0.077 65)",
           "oklch(95% 0.038 65)"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Azul de Foco",
+        "canonical": "oklch(38% 0.15 262)",
+        "dark": "oklch(75% 0.12 255)",
+        "tonalRamp": [
+          "oklch(15% 0.052 262)",
+          "oklch(26% 0.150 262)",
+          "oklch(37% 0.150 262)",
+          "oklch(48% 0.150 262)",
+          "oklch(59% 0.150 262)",
+          "oklch(72% 0.150 262)",
+          "oklch(84% 0.105 262)",
+          "oklch(95% 0.052 262)"
+        ]
+      },
+      "ok-fill": {
+        "role": "semantic",
+        "displayName": "Relleno de Aprobado",
+        "canonical": "oklch(42% 0.12 150)",
+        "dark": "oklch(46% 0.12 150)",
+        "tonalRamp": [
+          "oklch(15% 0.042 150)",
+          "oklch(26% 0.120 150)",
+          "oklch(37% 0.120 150)",
+          "oklch(48% 0.120 150)",
+          "oklch(59% 0.120 150)",
+          "oklch(72% 0.120 150)",
+          "oklch(84% 0.084 150)",
+          "oklch(95% 0.042 150)"
+        ]
+      },
+      "bad-fill": {
+        "role": "semantic",
+        "displayName": "Relleno de Rechazo",
+        "canonical": "oklch(45% 0.18 27)",
+        "dark": "oklch(50% 0.17 27)",
+        "tonalRamp": [
+          "oklch(15% 0.063 27)",
+          "oklch(26% 0.180 27)",
+          "oklch(37% 0.180 27)",
+          "oklch(48% 0.180 27)",
+          "oklch(59% 0.180 27)",
+          "oklch(72% 0.180 27)",
+          "oklch(84% 0.126 27)",
+          "oklch(95% 0.063 27)"
+        ]
+      },
+      "warn-fill": {
+        "role": "semantic",
+        "displayName": "Relleno de Advertencia",
+        "canonical": "oklch(46% 0.11 65)",
+        "dark": "oklch(50% 0.11 70)",
+        "tonalRamp": [
+          "oklch(15% 0.038 65)",
+          "oklch(26% 0.110 65)",
+          "oklch(37% 0.110 65)",
+          "oklch(48% 0.110 65)",
+          "oklch(59% 0.110 65)",
+          "oklch(72% 0.110 65)",
+          "oklch(84% 0.077 65)",
+          "oklch(95% 0.038 65)"
+        ]
+      },
+      "print-ink": {
+        "role": "neutral",
+        "displayName": "Tinta de Impresión",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "print-ink-soft": {
+        "role": "neutral",
+        "displayName": "Tinta Suave de Impresión",
+        "canonical": "#222222",
+        "tonalRamp": [
+          "#222222",
+          "#222222",
+          "#222222",
+          "#222222",
+          "#222222",
+          "#222222",
+          "#222222",
+          "#222222"
+        ]
+      },
+      "print-paper": {
+        "role": "neutral",
+        "displayName": "Papel de Impresión",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff"
         ]
       }
     },
@@ -228,42 +337,42 @@
     {
       "name": "Veredicto: rechazado",
       "kind": "custom",
-      "refersTo": "verdict-rejected",
+      "refersTo": "verdict",
       "description": "Bloque de resultado cuando el documento no puede publicarse.",
       "html": "<p class=\"ds-verdict ds-verdict-bad\">Documento NO APROBADO: se encontraron 2 errores y 1 advertencia. No debe publicarse hasta corregirlo.</p>",
-      "css": ".ds-verdict{padding:1rem;border-radius:.5rem;border:3px solid;font:700 1.125rem/1.6 system-ui,sans-serif;max-width:46rem}.ds-verdict-bad{color:oklch(45% 0.18 27);border-color:oklch(45% 0.18 27);background:oklch(95.5% 0.03 25)}"
+      "css": ".ds-verdict{padding:1rem;border-radius:.5rem;border:3px solid;font:700 1.125rem/1.6 system-ui,sans-serif;max-width:46rem}.ds-verdict-bad{color:oklch(20% 0.02 255);border-color:oklch(45% 0.18 27);background:oklch(95.5% 0.01 255)}"
     },
     {
       "name": "Veredicto: aprobado",
       "kind": "custom",
-      "refersTo": "verdict-approved",
+      "refersTo": "verdict",
       "description": "Bloque de resultado cuando el documento puede publicarse.",
       "html": "<p class=\"ds-verdict ds-verdict-ok\">Documento APROBADO: puede publicarse.</p>",
-      "css": ".ds-verdict{padding:1rem;border-radius:.5rem;border:3px solid;font:700 1.125rem/1.6 system-ui,sans-serif;max-width:46rem}.ds-verdict-ok{color:oklch(42% 0.12 150);border-color:oklch(42% 0.12 150);background:oklch(95.5% 0.035 150)}"
+      "css": ".ds-verdict{padding:1rem;border-radius:.5rem;border:3px solid;font:700 1.125rem/1.6 system-ui,sans-serif;max-width:46rem}.ds-verdict-ok{color:oklch(20% 0.02 255);border-color:oklch(42% 0.12 150);background:oklch(95.5% 0.01 255)}"
     },
     {
       "name": "Criterio: Cumple",
       "kind": "card",
-      "refersTo": "check-card-pass",
+      "refersTo": "check-card",
       "description": "Tarjeta de criterio con sello de estado «Cumple».",
       "html": "<div class=\"ds-card ds-card-pass\"><h3 class=\"ds-card-title\"><span class=\"ds-tag-pass\">Cumple</span> El idioma del documento está definido</h3><p class=\"ds-card-msg\">Idioma declarado: es-PE.</p><p class=\"ds-card-ref\">Criterio WCAG 1.3.1</p></div>",
-      "css": ".ds-card{border:1px solid oklch(42% 0.12 150);border-radius:.5rem;background:oklch(95.5% 0.035 150);padding:.75rem 1rem;color:oklch(20% 0.02 255);font:1.125rem/1.6 system-ui,sans-serif;max-width:46rem}.ds-card-title{margin:0 0 .5rem;font-size:1.125rem;line-height:1.4}.ds-card-msg{margin:.5rem 0 0;max-width:70ch}.ds-card-ref{margin:.5rem 0 0;font-size:.9rem;color:oklch(42% 0.02 255)}.ds-tag-pass{display:inline-block;padding:0 .5rem;border-radius:.35rem;background:oklch(42% 0.12 150);color:oklch(99% 0 0);font:700 1.125rem/1.4 system-ui,sans-serif}"
+      "css": ".ds-card{border:1px solid oklch(42% 0.12 150);border-radius:.5rem;background:oklch(95.5% 0.01 255);padding:.75rem 1rem;color:oklch(20% 0.02 255);font:1.125rem/1.6 system-ui,sans-serif;max-width:46rem}.ds-card-title{margin:0 0 .5rem;font-size:1.125rem;line-height:1.4}.ds-card-msg{margin:.5rem 0 0;max-width:70ch}.ds-card-ref{margin:.5rem 0 0;font-size:.9rem;color:oklch(42% 0.02 255)}.ds-tag-pass{display:inline-block;padding:0 .5rem;border-radius:.35rem;background:oklch(42% 0.12 150);color:oklch(99% 0 0);font:700 1.125rem/1.4 system-ui,sans-serif}"
     },
     {
       "name": "Criterio: No cumple (error)",
       "kind": "card",
-      "refersTo": "check-card-error",
+      "refersTo": "check-card",
       "description": "Tarjeta de criterio con sello de estado «No cumple (error)».",
       "html": "<div class=\"ds-card ds-card-error\"><h3 class=\"ds-card-title\"><span class=\"ds-tag-error\">No cumple (error)</span> Las tablas tienen celdas de encabezado</h3><p class=\"ds-card-msg\">1 de 1 tabla no tiene encabezados de columna. El lector no puede asociar cada monto o fecha con su categoría.</p><p class=\"ds-card-ref\">Criterio WCAG 1.3.1</p></div>",
-      "css": ".ds-card{border:1px solid oklch(45% 0.18 27);border-radius:.5rem;background:oklch(95.5% 0.03 25);padding:.75rem 1rem;color:oklch(20% 0.02 255);font:1.125rem/1.6 system-ui,sans-serif;max-width:46rem}.ds-card-title{margin:0 0 .5rem;font-size:1.125rem;line-height:1.4}.ds-card-msg{margin:.5rem 0 0;max-width:70ch}.ds-card-ref{margin:.5rem 0 0;font-size:.9rem;color:oklch(42% 0.02 255)}.ds-tag-error{display:inline-block;padding:0 .5rem;border-radius:.35rem;background:oklch(45% 0.18 27);color:oklch(99% 0 0);font:700 1.125rem/1.4 system-ui,sans-serif}"
+      "css": ".ds-card{border:1px solid oklch(45% 0.18 27);border-radius:.5rem;background:oklch(95.5% 0.01 255);padding:.75rem 1rem;color:oklch(20% 0.02 255);font:1.125rem/1.6 system-ui,sans-serif;max-width:46rem}.ds-card-title{margin:0 0 .5rem;font-size:1.125rem;line-height:1.4}.ds-card-msg{margin:.5rem 0 0;max-width:70ch}.ds-card-ref{margin:.5rem 0 0;font-size:.9rem;color:oklch(42% 0.02 255)}.ds-tag-error{display:inline-block;padding:0 .5rem;border-radius:.35rem;background:oklch(45% 0.18 27);color:oklch(99% 0 0);font:700 1.125rem/1.4 system-ui,sans-serif}"
     },
     {
       "name": "Criterio: No cumple (advertencia)",
       "kind": "card",
-      "refersTo": "check-card-warning",
+      "refersTo": "check-card",
       "description": "Tarjeta de criterio con sello de estado «No cumple (advertencia)».",
       "html": "<div class=\"ds-card ds-card-warning\"><h3 class=\"ds-card-title\"><span class=\"ds-tag-warning\">No cumple (advertencia)</span> Hay encabezados y siguen un orden</h3><p class=\"ds-card-msg\">Los niveles de encabezado saltan (por ejemplo de H1 a H3), lo que confunde la navegación.</p><p class=\"ds-card-ref\">Criterio WCAG 1.3.1</p></div>",
-      "css": ".ds-card{border:1px solid oklch(46% 0.11 65);border-radius:.5rem;background:oklch(96% 0.045 85);padding:.75rem 1rem;color:oklch(20% 0.02 255);font:1.125rem/1.6 system-ui,sans-serif;max-width:46rem}.ds-card-title{margin:0 0 .5rem;font-size:1.125rem;line-height:1.4}.ds-card-msg{margin:.5rem 0 0;max-width:70ch}.ds-card-ref{margin:.5rem 0 0;font-size:.9rem;color:oklch(42% 0.02 255)}.ds-tag-warning{display:inline-block;padding:0 .5rem;border-radius:.35rem;background:oklch(46% 0.11 65);color:oklch(99% 0 0);font:700 1.125rem/1.4 system-ui,sans-serif}"
+      "css": ".ds-card{border:1px solid oklch(46% 0.11 65);border-radius:.5rem;background:oklch(95.5% 0.01 255);padding:.75rem 1rem;color:oklch(20% 0.02 255);font:1.125rem/1.6 system-ui,sans-serif;max-width:46rem}.ds-card-title{margin:0 0 .5rem;font-size:1.125rem;line-height:1.4}.ds-card-msg{margin:.5rem 0 0;max-width:70ch}.ds-card-ref{margin:.5rem 0 0;font-size:.9rem;color:oklch(42% 0.02 255)}.ds-tag-warning{display:inline-block;padding:0 .5rem;border-radius:.35rem;background:oklch(46% 0.11 65);color:oklch(99% 0 0);font:700 1.125rem/1.4 system-ui,sans-serif}"
     }
   ],
   "narrative": {
@@ -271,9 +380,9 @@
     "overview": "Verifica es una oficina que revisa un documento y firma el resultado. Arriba va el veredicto, que se lee de un vistazo; debajo, cada criterio es una línea del acta con su sello de estado: una etiqueta que dice con palabras si cumple o no. La interfaz no decora: ordena, nombra y explica. Su carácter es sobrio y confiable.",
     "keyCharacteristics": [
       "Una columna de lectura centrada, con la tarea arriba y el informe debajo.",
-      "Un solo color de acción (azul) y tres tonos de estado con fondo tintado.",
+      "Un solo color de acción (azul) y tres tonos de estado que viven solo en el sello y en un borde fino.",
       "Todo estado lleva texto además de color; nunca solo color.",
-      "Superficies planas: la jerarquía sale de bordes, fondos tintados y tamaño, no de sombras.",
+      "Superficies planas y neutras: la jerarquía sale de bordes, sellos y tamaño, no de sombras ni de fondos de color.",
       "Tema claro y oscuro compuestos aparte, y una versión de impresión en blanco y negro."
     ],
     "rules": [
@@ -301,6 +410,7 @@
     "dos": [
       "Do acompañar cada estado con una palabra: «Cumple», «No cumple (error)», «No cumple (advertencia)».",
       "Do reservar el azul de acción para la acción principal, el foco y la selección.",
+      "Do dejar las tarjetas y el veredicto en fondo neutro; el color de estado va en el sello y en el borde.",
       "Do mantener el contraste de texto en AA o más y el del foco en 3:1 o más.",
       "Do definir todo color mediante los tokens de rol y reasignarlos por tema.",
       "Do usar los dos radios (0.5rem y 0.35rem) y la escala de espaciado de 0.5 a 2rem.",
@@ -310,6 +420,7 @@
       "Don't usar iconos ni emojis para comunicar el estado.",
       "Don't usar color como única señal de un estado.",
       "Don't añadir sombras ni degradados.",
+      "Don't teñir el fondo de las tarjetas con el color del estado: en oscuro se vuelve marrón o vino y pesa.",
       "Don't poner un borde lateral de color mayor a 1px en tarjetas, listas o alertas.",
       "Don't usar texto menor a 0.9rem ni títulos de criterio menores que el cuerpo.",
       "Don't hacer el botón una barra de ancho completo en pantallas anchas."
