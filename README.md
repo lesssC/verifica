@@ -27,6 +27,30 @@ npm run fixtures     # regenera los PDFs de ejemplo en fixtures/
 
 API: `POST /api/verify` con el PDF como cuerpo (`content-type: application/pdf`) devuelve el reporte en JSON.
 
+## Pruebas de accesibilidad de la interfaz
+
+La propia interfaz apunta a WCAG 2.1 AA. Esto es lo que se ha comprobado y lo que no.
+
+**Pruebas manuales**
+
+| Fecha | Herramienta | Qué se comprobó | Resultado |
+|---|---|---|---|
+| 2026-12-04 | Narrador de Windows (Win + Ctrl + Enter), solo con teclado | La pantalla de verificar se escucha y, al terminar, el foco pasa al resultado y este se escucha | Correcto |
+
+**Comprobaciones automáticas y de render** (Chromium, tema claro y oscuro)
+
+- Contraste de texto medido sobre el render real: mínimo 7.2:1 en claro y 6.0:1 en oscuro.
+- Anillo de foco con teclado: de 7.5 a 10:1 según el tema.
+- Sin desbordes de 320 a 2560 px y con zoom de texto al 200 %.
+- Un solo envío aunque se haga clic varias veces seguidas.
+- Se revisó la apariencia en Firefox en tema claro y oscuro.
+
+**Todavía no probado**
+
+- NVDA, JAWS y VoiceOver. El Narrador de Windows no sustituye a los lectores que usa la mayoría de personas con discapacidad visual.
+- Dispositivos móviles reales (solo se emuló en el navegador).
+- Pruebas con estudiantes con discapacidad visual.
+
 ## Alcance del piloto
 
 - No evalúa contraste de color ni el orden de lectura real; solo la presencia y coherencia de la estructura.
