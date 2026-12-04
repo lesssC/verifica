@@ -37,7 +37,7 @@ function pagesText(pages) {
   return `<p>Páginas: ${shown}${rest > 0 ? ` y ${rest} más` : ""}</p>`;
 }
 
-function render(r) {
+function render(r, fileName) {
   const approved = r.verdict === "approved";
   const found = `${count(r.summary.errors, "error", "errores")} y ${count(r.summary.warnings, "advertencia", "advertencias")}`;
   const head = approved
@@ -46,12 +46,16 @@ function render(r) {
   const items = r.checks.map((c) => {
     const sev = c.status === "fail" ? ` (${c.severity === "error" ? "error" : "advertencia"})` : "";
     const fix = c.fix ? `<p class="fix"><strong>Cómo corregirlo:</strong> ${esc(c.fix)}</p>` : "";
-    return `<li class="${esc(c.status)} ${esc(c.severity)}"><h3><span class="tag">${LABEL[c.status]}${sev}</span> — ${esc(c.title)} <small>(WCAG ${esc(c.wcag)})</small></h3><p>${esc(c.message)}</p>${pagesText(c.pages)}${fix}</li>`;
+    return `<li class="${esc(c.status)} ${esc(c.severity)}"><h3><span class="tag">${LABEL[c.status]}${sev}</span> <span class="titulo">${esc(c.title)}</span></h3><p>${esc(c.message)}</p>${pagesText(c.pages)}${fix}<p class="ref">Criterio WCAG ${esc(c.wcag)}</p></li>`;
   });
-  out.innerHTML = `<h2 id="resultado-titulo" tabindex="-1">Resultado</h2><p class="verdict ${approved ? "approved" : "rejected"}">${head}</p><p>${count(r.pageCount, "página analizada", "páginas analizadas")}.</p><ul class="checks">${items.join("")}</ul>`;
+  const when = new Intl.DateTimeFormat("es-PE", { dateStyle: "long", timeStyle: "short" }).format(new Date());
+  out.innerHTML = `<h2 id="resultado-titulo" tabindex="-1">Resultado</h2><p class="meta">Archivo: ${esc(fileName)} · ${esc(when)}</p><p class="verdict ${approved ? "approved" : "rejected"}">${head}</p><p>${count(r.pageCount, "página analizada", "páginas analizadas")}.</p><ul class="checks">${items.join("")}</ul>`;
   live.textContent = approved ? "Verificación terminada. Documento aprobado." : `Verificación terminada. Documento no aprobado: ${found}.`;
   skip.hidden = false;
-  document.getElementById("resultado-titulo").focus();
+  const title = document.getElementById("resultado-titulo");
+  title.focus({ preventScroll: true });
+  // En pantallas angostas el veredicto queda cortado: se lleva el resultado al inicio de la vista.
+  title.scrollIntoView({ block: window.matchMedia("(max-width: 40rem)").matches ? "start" : "nearest" });
 }
 
 function showError(msg) {
@@ -98,7 +102,7 @@ form.addEventListener("submit", async (e) => {
       /* respuesta sin JSON */
     }
     if (!resp.ok || !data) throw Object.assign(new Error(messageFor(resp.status, data?.error)), { handled: true });
-    render(data);
+    render(data, file.name);
   } catch (err) {
     let msg = err.message;
     if (err.name === "AbortError") msg = "El análisis tardó demasiado y se canceló.";

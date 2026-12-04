@@ -45,7 +45,7 @@
 }
 
 * { box-sizing: border-box; }
-body { font: 1.125rem/1.6 system-ui, sans-serif; color: var(--text); background: var(--canvas); margin: 0 auto; max-width: 52rem; padding: 1rem; overflow-wrap: anywhere; accent-color: var(--action); caret-color: var(--action); }
+body { font: 1.125rem/1.6 system-ui, sans-serif; color: var(--text); background: var(--canvas); margin: 0 auto; max-width: 52rem; padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); overflow-wrap: anywhere; accent-color: var(--action); caret-color: var(--action); }
 ::selection { background: var(--action); color: var(--on-action); }
 [hidden] { display: none !important; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
@@ -60,7 +60,9 @@ input[type=file] { color: var(--text); }
 input[type=file]::file-selector-button { font: inherit; margin-inline-end: .75rem; padding: .4rem .8rem; color: var(--text); background: var(--canvas); border: 2px solid var(--line); border-radius: .4rem; cursor: pointer; }
 input[aria-invalid=true] { outline: 3px solid var(--bad); outline-offset: 2px; }
 button { background: var(--action); color: var(--on-action); border: 2px solid var(--action); border-radius: .4rem; cursor: pointer; font-weight: 700; }
-button:hover { background: var(--action-hover); border-color: var(--action-hover); }
+button { touch-action: manipulation; }
+button:active { background: var(--action-hover); border-color: var(--action-hover); }
+@media (hover: hover) { button:hover { background: var(--action-hover); border-color: var(--action-hover); } }
 button[aria-disabled=true] { opacity: .6; cursor: progress; }
 :focus-visible, input[aria-invalid=true]:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 #resultado { margin-top: 1.5rem; }
@@ -75,9 +77,38 @@ ul.checks li { --tone: var(--text-2); --tone-bg: var(--surface); border: 1px sol
 ul.checks li.pass { --tone: var(--ok); --tone-bg: var(--ok-bg); }
 ul.checks li.fail.error { --tone: var(--bad); --tone-bg: var(--bad-bg); }
 ul.checks li.fail.warning { --tone: var(--warn); --tone-bg: var(--warn-bg); }
+h3 { margin: 0 0 .35rem; font-size: 1.05rem; line-height: 1.4; }
+.titulo { font-weight: 700; }
+.ref, .meta { margin: .5rem 0 0; font-size: .9rem; color: var(--text-2); }
+.meta { margin: 0 0 1rem; }
+ul.checks li p { margin: .35rem 0; }
 .tag { display: inline-block; padding: 0 .5rem; border-radius: .3rem; background: var(--tone); color: var(--on-status); font-weight: 700; }
 .fix { margin: .25rem 0 0; }
 .error-msg { color: var(--bad); font-weight: 700; margin: 0; }
+
+/* Pantallas anchas: el formulario no se estira como una barra de 800 px. */
+@media (min-width: 40rem) {
+  form { justify-items: start; }
+  input[type=file] { width: min(100%, 34rem); }
+  button { min-width: 14rem; }
+}
+
+/* Pantallas angostas: etiqueta sobre el título y tarjetas más compactas. */
+@media (max-width: 30rem) {
+  .tag { display: block; width: fit-content; margin-bottom: .3rem; }
+  ul.checks li { padding: .5rem .75rem; }
+  .verdict { padding: .75rem; }
+}
+
+/* Impresión y "guardar como PDF": informe en blanco y negro, sin controles. */
+@media print {
+  :root { color-scheme: light; --canvas: #fff; --surface: #fff; --text: #000; --text-2: #222; --line: #000; --ok: #000; --bad: #000; --warn: #000; --ok-bg: #fff; --bad-bg: #fff; --warn-bg: #fff; --on-status: #000; --action: #000; }
+  body { max-width: none; padding: 0; font-size: 11pt; background: #fff; }
+  form, .skip, footer, header p, #estado { display: none !important; }
+  .tag { background: none; border: 1.5px solid #000; }
+  .verdict { border-width: 2px; }
+  ul.checks li { border-width: 1.5px; break-inside: avoid; }
+}
 
 @media (forced-colors: active) {
   ul.checks li, .verdict { border: 2px solid CanvasText; }
