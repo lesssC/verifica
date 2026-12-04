@@ -33,6 +33,14 @@ describe("analyzePdf", () => {
     expect(status(r, "encabezados")).toBe("fail");
   });
 
+  it("advierte cuando el título es un nombre de archivo", async () => {
+    const { PDFDocument } = await import("pdf-lib");
+    const doc = await PDFDocument.load(load("accesible"));
+    doc.setTitle("Guia de matricula.pdf");
+    const r = await analyzePdf(await doc.save());
+    expect(status(r, "titulo")).toBe("fail");
+  });
+
   it("falla con un archivo que no es PDF", async () => {
     await expect(analyzePdf(new TextEncoder().encode("hola"))).rejects.toThrow();
   });

@@ -106,7 +106,7 @@ export async function analyzePdf(data: Uint8Array): Promise<Report> {
         "fail",
         all
           ? "El documento no contiene texto legible: parece una imagen escaneada. Un lector de pantalla no podrá leer fechas, montos ni plazos."
-          : `Las páginas ${noTextPages.join(", ")} no tienen texto legible (posibles imágenes escaneadas).`,
+          : `${noTextPages.length} de ${pageCount} páginas no tienen texto legible (posibles imágenes escaneadas). Su contenido no llegará al lector de pantalla.`,
         "Exporta el documento desde el programa original (Word, InDesign, etc.) como PDF, o aplica OCR y vuelve a etiquetarlo.",
         noTextPages,
       ),
@@ -144,7 +144,16 @@ export async function analyzePdf(data: Uint8Array): Promise<Report> {
 
   // 4. Título
   const titleBase = { id: "titulo", title: "El documento tiene título", wcag: "2.4.2", severity: "warning" as const };
-  if (title && displayTitle) {
+  if (title && /\.(pdf|docx?|pptx?|indd)$/i.test(title)) {
+    checks.push(
+      res(
+        titleBase,
+        "fail",
+        `El título "${title}" parece el nombre del archivo, no un título descriptivo. El lector de pantalla lo anunciará tal cual.`,
+        'Reemplázalo por un título claro, por ejemplo "Guía de matrícula en línea 2027-I", en las propiedades del PDF.',
+      ),
+    );
+  } else if (title && displayTitle) {
     checks.push(res(titleBase, "pass", `Título: "${title}".`));
   } else if (title) {
     checks.push(
@@ -231,7 +240,7 @@ export async function analyzePdf(data: Uint8Array): Promise<Report> {
   // 6. Tablas con encabezados (fechas y montos suelen ir en tablas)
   const tblBase = { id: "tablas", title: "Las tablas tienen celdas de encabezado", wcag: "1.3.1", severity: "error" as const };
   if (!hasTree || tablesTotal.n === 0) {
-    checks.push(res(tblBase, "n/a", hasTree ? "El documento no contiene tablas." : "No se puede evaluar: el PDF no tiene estructura."));
+    checks.push(res(tblBase, "n/a", hasTree ? "No se encontraron tablas etiquetadas. Si el documento muestra tablas con fechas o montos, no están marcadas como tablas y el lector las leerá como texto suelto." : "No se puede evaluar: el PDF no tiene estructura."));
   } else if (tablesNoTh.length) {
     const pg = [...new Set(tablesNoTh)];
     checks.push(
@@ -250,7 +259,7 @@ export async function analyzePdf(data: Uint8Array): Promise<Report> {
   // 7. Imágenes con texto alternativo
   const figBase = { id: "imagenes", title: "Las imágenes tienen texto alternativo", wcag: "1.1.1", severity: "error" as const };
   if (!hasTree || figuresTotal.n === 0) {
-    checks.push(res(figBase, "n/a", hasTree ? "El documento no contiene imágenes etiquetadas." : "No se puede evaluar: el PDF no tiene estructura."));
+    checks.push(res(figBase, "n/a", hasTree ? "No se encontraron imágenes etiquetadas. Si el documento tiene imágenes informativas, no están marcadas como figuras con texto alternativo." : "No se puede evaluar: el PDF no tiene estructura."));
   } else if (figuresNoAlt.length) {
     checks.push(
       res(
