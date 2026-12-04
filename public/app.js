@@ -1,39 +1,116 @@
-const form = document.getElementById("form");
-const out = document.getElementById("resultado");
-const LABEL = { pass: "Cumple", fail: "No cumple", "n/a": "No aplica" };
+const MAX_BYTES = 20 * 1024 * 1024;
+const TIMEOUT_MS = 90_000;
+const MAX_PAGES_SHOWN = 20;
 
-const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const form = document.getElementById("form");
+const input = document.getElementById("archivo");
+const fileError = document.getElementById("archivo-error");
+const button = document.getElementById("enviar");
+const out = document.getElementById("resultado");
+const live = document.getElementById("estado");
+const skip = document.getElementById("skip");
+
+const LABEL = { pass: "Cumple", fail: "No cumple", "n/a": "No aplica" };
+const plural = new Intl.PluralRules("es");
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const count = (n, one, many) => `${n} ${plural.select(n) === "one" ? one : many}`;
+
+function setFileError(msg) {
+  fileError.textContent = msg ?? "";
+  fileError.hidden = !msg;
+  input.setAttribute("aria-invalid", msg ? "true" : "false");
+}
+
+function validate(file) {
+  if (!file) return "Elige un archivo PDF para verificar.";
+  if (!/\.pdf$/i.test(file.name) && file.type !== "application/pdf") return "El archivo no es un PDF. Elige un documento con extensión .pdf.";
+  if (file.size === 0) return "El archivo está vacío. Elige otro documento.";
+  if (file.size > MAX_BYTES) return `El archivo pesa ${(file.size / 1048576).toFixed(1)} MB y el máximo es 20 MB. Comprímelo o elige otro.`;
+  return null;
+}
+
+function pagesText(pages) {
+  if (!pages.length) return "";
+  const shown = pages.slice(0, MAX_PAGES_SHOWN).join(", ");
+  const rest = pages.length - MAX_PAGES_SHOWN;
+  return `<p>Páginas: ${shown}${rest > 0 ? ` y ${rest} más` : ""}</p>`;
+}
 
 function render(r) {
   const approved = r.verdict === "approved";
+  const found = `${count(r.summary.errors, "error", "errores")} y ${count(r.summary.warnings, "advertencia", "advertencias")}`;
   const head = approved
     ? "Documento APROBADO: puede publicarse."
-    : `Documento NO APROBADO: se encontraron ${r.summary.errors} errores y ${r.summary.warnings} advertencias. No debe publicarse hasta corregirlo.`;
+    : `Documento NO APROBADO: se encontraron ${found}. No debe publicarse hasta corregirlo.`;
   const items = r.checks.map((c) => {
     const sev = c.status === "fail" ? ` (${c.severity === "error" ? "error" : "advertencia"})` : "";
-    const pages = c.pages.length ? `<p>Páginas: ${c.pages.join(", ")}</p>` : "";
     const fix = c.fix ? `<p class="fix"><strong>Cómo corregirlo:</strong> ${esc(c.fix)}</p>` : "";
-    return `<li class="${c.status} ${c.severity}"><h3><span class="tag">${LABEL[c.status]}${sev}</span> — ${esc(c.title)} <small>(WCAG ${c.wcag})</small></h3><p>${esc(c.message)}</p>${pages}${fix}</li>`;
+    return `<li class="${esc(c.status)} ${esc(c.severity)}"><h3><span class="tag">${LABEL[c.status]}${sev}</span> — ${esc(c.title)} <small>(WCAG ${esc(c.wcag)})</small></h3><p>${esc(c.message)}</p>${pagesText(c.pages)}${fix}</li>`;
   });
-  out.innerHTML = `<h2>Resultado</h2><p class="verdict ${r.verdict}" role="status">${head}</p><p>${r.pageCount} páginas analizadas.</p><ul class="checks">${items.join("")}</ul>`;
-  out.focus();
+  out.innerHTML = `<h2 id="resultado-titulo" tabindex="-1">Resultado</h2><p class="verdict ${approved ? "approved" : "rejected"}">${head}</p><p>${count(r.pageCount, "página analizada", "páginas analizadas")}.</p><ul class="checks">${items.join("")}</ul>`;
+  live.textContent = approved ? "Verificación terminada. Documento aprobado." : `Verificación terminada. Documento no aprobado: ${found}.`;
+  skip.hidden = false;
+  document.getElementById("resultado-titulo").focus();
 }
+
+function showError(msg) {
+  out.innerHTML = `<p class="error-msg" role="alert">${esc(msg)} Puedes volver a pulsar «Verificar documento».</p>`;
+  skip.hidden = true;
+}
+
+function messageFor(status, serverMsg) {
+  if (serverMsg) return serverMsg;
+  if (status === 413) return "El archivo supera los 20 MB.";
+  if (status === 429) return "Hay demasiadas verificaciones en curso. Espera un momento.";
+  if (status >= 500) return "Verifica tuvo un problema interno.";
+  return "No se pudo completar la verificación.";
+}
+
+let busy = false;
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const file = document.getElementById("archivo").files[0];
-  if (!file) return;
-  const btn = form.querySelector("button");
-  btn.disabled = true;
-  out.textContent = "Analizando el documento…";
+  if (busy) return;
+  const file = input.files[0];
+  const problem = validate(file);
+  setFileError(problem);
+  if (problem) {
+    input.focus();
+    return;
+  }
+
+  busy = true;
+  button.setAttribute("aria-disabled", "true");
+  out.setAttribute("aria-busy", "true");
+  out.innerHTML = "";
+  skip.hidden = true;
+  live.textContent = "Analizando el documento…";
+
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
   try {
-    const resp = await fetch("/api/verify", { method: "POST", headers: { "content-type": "application/pdf" }, body: file });
-    const data = await resp.json();
-    if (!resp.ok) throw new Error(data.error ?? "Error desconocido");
+    const resp = await fetch("/api/verify", { method: "POST", headers: { "content-type": "application/pdf" }, body: file, signal: ctrl.signal });
+    let data = null;
+    try {
+      data = await resp.json();
+    } catch {
+      /* respuesta sin JSON */
+    }
+    if (!resp.ok || !data) throw Object.assign(new Error(messageFor(resp.status, data?.error)), { handled: true });
     render(data);
   } catch (err) {
-    out.innerHTML = `<p class="error-msg" role="alert">${esc(err.message)}</p>`;
+    let msg = err.message;
+    if (err.name === "AbortError") msg = "El análisis tardó demasiado y se canceló.";
+    else if (!err.handled) msg = "No se pudo conectar con Verifica. Revisa tu conexión.";
+    showError(msg);
+    live.textContent = `Error: ${msg}`;
   } finally {
-    btn.disabled = false;
+    clearTimeout(timer);
+    busy = false;
+    button.removeAttribute("aria-disabled");
+    out.setAttribute("aria-busy", "false");
   }
 });
+
+input.addEventListener("change", () => setFileError(null));

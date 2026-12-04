@@ -234,7 +234,7 @@ export async function analyzePdf(data: Uint8Array): Promise<Report> {
       ),
     );
   } else {
-    checks.push(res(headBase, "pass", `Se encontraron ${headingCount} encabezados en orden.`));
+    checks.push(res(headBase, "pass", headingCount === 1 ? "Se encontró 1 encabezado." : `Se encontraron ${headingCount} encabezados en orden.`));
   }
 
   // 6. Tablas con encabezados (fechas y montos suelen ir en tablas)
@@ -247,13 +247,13 @@ export async function analyzePdf(data: Uint8Array): Promise<Report> {
       res(
         tblBase,
         "fail",
-        `${tablesNoTh.length} de ${tablesTotal.n} tablas no tienen encabezados de columna. El lector no puede asociar cada monto o fecha con su categoría.`,
+        `${tablesNoTh.length} de ${tablesTotal.n} ${tablesTotal.n === 1 ? "tabla no tiene" : "tablas no tienen"} encabezados de columna. El lector no puede asociar cada monto o fecha con su categoría.`,
         "Marca la primera fila (o columna) como encabezado de tabla antes de exportar.",
         pg,
       ),
     );
   } else {
-    checks.push(res(tblBase, "pass", `Las ${tablesTotal.n} tablas tienen encabezados.`));
+    checks.push(res(tblBase, "pass", tablesTotal.n === 1 ? "La tabla tiene encabezados." : `Las ${tablesTotal.n} tablas tienen encabezados.`));
   }
 
   // 7. Imágenes con texto alternativo
@@ -265,13 +265,13 @@ export async function analyzePdf(data: Uint8Array): Promise<Report> {
       res(
         figBase,
         "fail",
-        `${figuresNoAlt.length} de ${figuresTotal.n} imágenes no tienen texto alternativo.`,
+        `${figuresNoAlt.length} de ${figuresTotal.n} ${figuresTotal.n === 1 ? "imagen no tiene" : "imágenes no tienen"} texto alternativo.`,
         "Describe cada imagen informativa, o márcala como decorativa (artefacto) si no aporta información.",
         [...new Set(figuresNoAlt)],
       ),
     );
   } else {
-    checks.push(res(figBase, "pass", `Las ${figuresTotal.n} imágenes tienen texto alternativo.`));
+    checks.push(res(figBase, "pass", figuresTotal.n === 1 ? "La imagen tiene texto alternativo." : `Las ${figuresTotal.n} imágenes tienen texto alternativo.`));
   }
 
   const errors = checks.filter((c) => c.status === "fail" && c.severity === "error").length;
