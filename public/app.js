@@ -9,6 +9,7 @@ const button = document.getElementById("enviar");
 const out = document.getElementById("resultado");
 const live = document.getElementById("estado");
 const skip = document.getElementById("skip");
+const IDLE_LABEL = button.textContent;
 
 const LABEL = { pass: "Cumple", fail: "No cumple", "n/a": "No aplica" };
 const plural = new Intl.PluralRules("es");
@@ -87,7 +88,8 @@ form.addEventListener("submit", async (e) => {
   busy = true;
   button.setAttribute("aria-disabled", "true");
   out.setAttribute("aria-busy", "true");
-  out.innerHTML = "";
+  button.textContent = "Analizando…";
+  out.innerHTML = '<p class="loading">Analizando el documento. Puede tardar unos segundos si tiene muchas páginas.</p>';
   skip.hidden = true;
   live.textContent = "Analizando el documento…";
 
@@ -108,11 +110,12 @@ form.addEventListener("submit", async (e) => {
     if (err.name === "AbortError") msg = "El análisis tardó demasiado y se canceló.";
     else if (!err.handled) msg = "No se pudo conectar con Verifica. Revisa tu conexión.";
     showError(msg);
-    live.textContent = `Error: ${msg}`;
+    live.textContent = ""; // el role="alert" del mensaje ya lo anuncia
   } finally {
     clearTimeout(timer);
     busy = false;
     button.removeAttribute("aria-disabled");
+    button.textContent = IDLE_LABEL;
     out.setAttribute("aria-busy", "false");
   }
 });
