@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verifica — Validador de accesibilidad de PDFs</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#resultado">Ir al resultado</a>
+  <header>
+    <h1>Verifica</h1>
+    <p>Revisa si un PDF institucional es accesible para lectores de pantalla antes de publicarlo.</p>
+  </header>
+  <main>
+    <form id="form">
+      <label for="archivo">Documento PDF (máximo 20 MB)</label>
+      <input id="archivo" name="archivo" type="file" accept="application/pdf,.pdf" required>
+      <button type="submit">Verificar documento</button>
+    </form>
+    <section id="resultado" tabindex="-1" aria-live="polite" aria-label="Resultado de la verificación"></section>
+  </main>
+  <footer><p>Piloto de Verifica · criterios basados en WCAG 2.1 y PDF/UA</p></footer>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
