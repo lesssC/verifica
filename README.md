@@ -51,6 +51,13 @@ La propia interfaz apunta a WCAG 2.1 AA. Esto es lo que se ha comprobado y lo qu
 - Dispositivos móviles reales (solo se emuló en el navegador).
 - Pruebas con estudiantes con discapacidad visual.
 
+## CI/CD
+
+- **CI** (`.github/workflows/ci.yml`): en cada PR hacia `main` y en cada push a `main` revisa tipos (`npm run typecheck`), corre las pruebas (`npm test`) y comprueba que la imagen Docker construye.
+- **CD** (`.github/workflows/cd.yml`): al fusionar en `main` construye la imagen y la publica en `ghcr.io/lesssc/verifica` con las etiquetas `latest` y `sha-<commit>`.
+- Ejecutar la imagen: `docker run -p 3000:3000 ghcr.io/lesssc/verifica:latest`.
+- Aún no hay despliegue automático a un servidor: la imagen queda lista para desplegarse donde se elija.
+
 ## Alcance del piloto
 
 - No evalúa contraste de color ni el orden de lectura real; solo la presencia y coherencia de la estructura.
