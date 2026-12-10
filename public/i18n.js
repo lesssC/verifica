@@ -7,6 +7,9 @@ export const dict = {
   es: {
     "doc.title": "Verifica — Validador de accesibilidad de PDFs",
     skip: "Ir al resultado",
+    "hero.title": "Comprueba la accesibilidad de tu PDF",
+    "footer.source": "Código fuente",
+    "prefs.close": "Cerrar",
     intro: "Revisa si un PDF institucional es accesible para lectores de pantalla antes de publicarlo.",
     noscript: "Verifica necesita JavaScript activado para analizar documentos.",
     "file.label": "Documento PDF",
@@ -82,6 +85,9 @@ export const dict = {
   en: {
     "doc.title": "Verifica — PDF accessibility checker",
     skip: "Skip to result",
+    "hero.title": "Check your PDF for accessibility",
+    "footer.source": "Source code",
+    "prefs.close": "Close",
     intro: "Check whether an institutional PDF is accessible to screen readers before publishing it.",
     noscript: "Verifica needs JavaScript turned on to check documents.",
     "file.label": "PDF document",

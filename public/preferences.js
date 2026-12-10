@@ -110,6 +110,24 @@ export function initPreferences({ onLangChange }) {
     if (prefs.theme === "system") apply(prefs);
   });
 
+  // Panel desplegable desde el engranaje (no modal): Esc o clic fuera lo cierran.
+  const panel = document.getElementById("prefs");
+  const toggle = document.getElementById("prefs-toggle");
+  const setOpen = (open, { restoreFocus = false } = {}) => {
+    panel.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    if (open) document.getElementById("prefs-title").focus();
+    else if (restoreFocus) toggle.focus();
+  };
+  toggle.addEventListener("click", () => setOpen(panel.hidden));
+  document.getElementById("prefs-close").addEventListener("click", () => setOpen(false, { restoreFocus: true }));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !panel.hidden) setOpen(false, { restoreFocus: true });
+  });
+  document.addEventListener("click", (e) => {
+    if (!panel.hidden && !panel.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+  });
+
   apply(prefs);
   translateStatic();
   syncControls();

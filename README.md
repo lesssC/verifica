@@ -53,7 +53,7 @@ La propia interfaz apunta a WCAG 2.1 AA. Esto es lo que se ha comprobado y lo qu
 
 ## Preferencias de lectura
 
-Un panel en la propia página (guardado en el navegador de la persona, sin enviar nada al servidor) permite:
+Un engranaje en el header abre un panel (no modal: Esc, el botón de cerrar o un clic fuera lo cierran y el foco vuelve al engranaje). Cada opción lleva un icono dibujado en SVG (sprite en `public/index.html`) o, en las fuentes, una muestra «Aa» escrita con la fuente que representa. Las preferencias se guardan en el navegador de la persona, sin enviar nada al servidor) permite:
 
 - **Idioma**: español o inglés. Cambia la interfaz y también los mensajes del informe (`?lang=es|en` en la API).
 - **Tema**: claro, oscuro o del sistema, elegido con un botón y no solo por el sistema o el navegador.
