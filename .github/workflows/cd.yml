@@ -1,9 +1,21 @@
 name: CD
 
 # Al fusionar en main, publica la imagen en GitHub Container Registry.
+# Solo si cambió el backend (servidor, análisis compartido, Docker o dependencias).
 on:
   push:
     branches: [main]
+    paths:
+      - 'src/server.ts'
+      - 'src/analyze.ts'
+      - 'src/core.ts'
+      - 'src/messages.ts'
+      - 'Dockerfile'
+      - '.dockerignore'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/cd.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read
