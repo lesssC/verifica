@@ -1,6 +1,6 @@
 /* Roles de color. Los temas solo reasignan estos tokens. */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   --canvas: oklch(99% 0.004 255);
   --surface: oklch(95.5% 0.01 255);
@@ -22,37 +22,75 @@
   --warn-fill: oklch(46% 0.11 65);
   --neutral-fill: oklch(42% 0.02 255);
   --on-status: oklch(99% 0 0);
+  --on-ok: var(--on-status);
+  --on-bad: var(--on-status);
+  --on-warn: var(--on-status);
+  --scale: 100;
 
   --radius: .5rem;
   --radius-sm: .35rem;
   --measure: 70ch;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --canvas: oklch(18% 0.012 255);
-    --surface: oklch(23.5% 0.016 255);
-    --text: oklch(94% 0.01 255);
-    --text-2: oklch(78% 0.015 255);
-    --line: oklch(62% 0.03 255);
+/* Tema oscuro: lo elige la persona (botón) o, con "Del sistema", el sistema operativo. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: oklch(18% 0.012 255);
+  --surface: oklch(23.5% 0.016 255);
+  --text: oklch(94% 0.01 255);
+  --text-2: oklch(78% 0.015 255);
+  --line: oklch(62% 0.03 255);
 
-    --action: oklch(55% 0.16 262);
-    --action-hover: oklch(50% 0.16 262);
-    --on-action: oklch(99% 0 0);
-    --focus: oklch(75% 0.12 255);
+  --action: oklch(55% 0.16 262);
+  --action-hover: oklch(50% 0.16 262);
+  --on-action: oklch(99% 0 0);
+  --focus: oklch(75% 0.12 255);
 
-    --ok: oklch(74% 0.13 150);
-    --bad: oklch(74% 0.14 27);
-    --warn: oklch(78% 0.12 80);
-    --ok-fill: oklch(46% 0.12 150);
-    --bad-fill: oklch(50% 0.17 27);
-    --warn-fill: oklch(50% 0.11 70);
-    --neutral-fill: oklch(48% 0.02 255);
-  }
+  --ok: oklch(74% 0.13 150);
+  --bad: oklch(74% 0.14 27);
+  --warn: oklch(78% 0.12 80);
+  --ok-fill: oklch(46% 0.12 150);
+  --bad-fill: oklch(50% 0.17 27);
+  --warn-fill: oklch(50% 0.11 70);
+  --neutral-fill: oklch(48% 0.02 255);
 }
 
+/* Paleta apta para daltonismo: azul / naranja / violeta. Verificada con simulación de
+   protanopía, deuteranopía y tritanopía (diferencia mínima entre estados > 0.15 en claro). */
+:root[data-palette="cvd"] {
+  --ok: oklch(34% 0.13 262); --ok-fill: var(--ok);
+  --bad: oklch(46% 0.17 45); --bad-fill: var(--bad);
+  --warn: oklch(52% 0.10 300); --warn-fill: var(--warn);
+}
+:root[data-palette="cvd"][data-theme="dark"] {
+  --ok: oklch(66% 0.13 262); --ok-fill: var(--ok);
+  --bad: oklch(68% 0.17 45); --bad-fill: var(--bad);
+  --warn: oklch(92% 0.06 300); --warn-fill: var(--warn);
+  --on-ok: oklch(16% 0.02 255); --on-bad: oklch(16% 0.02 255); --on-warn: oklch(16% 0.02 255);
+}
+
+/* Fuentes y tamaño. El tamaño escala todo porque la interfaz usa rem. */
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap; src: url("/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap; src: url("/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "OpenDyslexic"; font-weight: 400; font-display: swap; src: url("/fonts/opendyslexic-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "OpenDyslexic"; font-weight: 700; font-display: swap; src: url("/fonts/opendyslexic-latin-700-normal.woff2") format("woff2"); }
+html { font-size: calc(var(--scale) * 1%); }
+:root { --font: system-ui, sans-serif; }
+:root[data-font="atkinson"] { --font: "Atkinson Hyperlegible", system-ui, sans-serif; }
+:root[data-font="dyslexic"] { --font: "OpenDyslexic", system-ui, sans-serif; }
+
+/* Lectura cómoda: más aire entre líneas, palabras y letras, y texto alineado a la izquierda. */
+:root[data-comfort="on"] body { line-height: 1.9; letter-spacing: .04em; word-spacing: .16em; }
+:root[data-comfort="on"] p, :root[data-comfort="on"] li { text-align: left; }
+:root[data-comfort="on"] ul.checks li { padding-block: 1rem; margin-block: 1.1rem; }
+
+/* Solo lo que hay que corregir: oculta lo que cumple o no aplica y las referencias. */
+:root[data-focus="on"] ul.checks li.pass, :root[data-focus="on"] ul.checks li.n\/a, :root[data-focus="on"] p.ref { display: none; }
+.omitted { color: var(--text-2); font-size: .9rem; }
+.omitted:empty, :root[data-focus="off"] .omitted { display: none; }
+
 * { box-sizing: border-box; }
-body { font: 1.125rem/1.6 system-ui, sans-serif; color: var(--text); background: var(--canvas); margin: 0 auto; max-width: 52rem; padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); overflow-wrap: anywhere; accent-color: var(--action); caret-color: var(--action); scrollbar-color: var(--line) var(--canvas); }
+body { font: 1.125rem/1.6 var(--font); color: var(--text); background: var(--canvas); margin: 0 auto; max-width: 52rem; padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); overflow-wrap: anywhere; accent-color: var(--action); caret-color: var(--action); scrollbar-color: var(--line) var(--canvas); }
 ::selection { background: var(--action); color: var(--on-action); }
 [hidden] { display: none !important; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
@@ -91,13 +129,32 @@ h3 { margin: 0 0 .5rem; font-size: 1.125rem; line-height: 1.4; }
 ul.checks li p { margin: .5rem 0 0; max-width: var(--measure); }
 ul.checks li p.ref { font-size: .9rem; color: var(--text-2); }
 .tag { display: inline-block; padding: 0 .5rem; border-radius: var(--radius-sm); background: var(--fill); color: var(--on-status); font-weight: 700; }
+ul.checks li.pass .tag { color: var(--on-ok); }
+ul.checks li.fail.error .tag { color: var(--on-bad); }
+ul.checks li.fail.warning .tag { color: var(--on-warn); }
+
+/* Preferencias */
+.prefs { margin: 1rem 0; border: 2px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.prefs summary { padding: .6rem 1rem; font-weight: 700; cursor: pointer; }
+.prefs form { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); align-items: start; }
+.prefs fieldset { border: 1px solid var(--line); border-radius: var(--radius-sm); margin: 0; padding: .5rem .75rem .75rem; min-width: 0; }
+.prefs legend { font-weight: 700; padding: 0 .35rem; }
+.prefs .opt { display: flex; gap: .5rem; align-items: center; font-weight: 400; padding: .35rem 0; min-height: 2.5rem; }
+.prefs input[type=radio], .prefs input[type=checkbox] { width: 1.25rem; height: 1.25rem; flex: none; }
+.prefs .hint { font-size: .9rem; margin-top: .25rem; }
+.size { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.size output { min-width: 4rem; text-align: center; font-weight: 700; }
+.btn-2 { background: var(--canvas); color: var(--text); border-color: var(--line); min-width: 2.75rem; min-height: 2.75rem; }
+.btn-2:active { background: var(--surface); border-color: var(--text); }
+@media (hover: hover) { .btn-2:hover { background: var(--surface); border-color: var(--text); } }
+#prefs-reset { grid-column: 1 / -1; justify-self: start; }
 .error-msg { color: var(--bad); font-weight: 700; margin: 0; }
 
 /* Pantallas anchas: el formulario no se estira como una barra de 800 px. */
 @media (min-width: 40rem) {
   form { justify-items: start; }
   input[type=file] { width: min(100%, 34rem); }
-  button { min-width: 14rem; }
+  #enviar { min-width: 14rem; }
 }
 
 /* Pantallas angostas: etiqueta sobre el título y tarjetas más compactas. */

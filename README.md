@@ -51,6 +51,19 @@ La propia interfaz apunta a WCAG 2.1 AA. Esto es lo que se ha comprobado y lo qu
 - Dispositivos móviles reales (solo se emuló en el navegador).
 - Pruebas con estudiantes con discapacidad visual.
 
+## Preferencias de lectura
+
+Un panel en la propia página (guardado en el navegador de la persona, sin enviar nada al servidor) permite:
+
+- **Idioma**: español o inglés. Cambia la interfaz y también los mensajes del informe (`?lang=es|en` en la API).
+- **Tema**: claro, oscuro o del sistema, elegido con un botón y no solo por el sistema o el navegador.
+- **Colores de estado**: estándar o apta para daltonismo (azul / naranja / violeta). Se eligió con simulación de protanopía, deuteranopía y tritanopía; la paleta estándar verde/ámbar/rojo se confundía en deuteranopía. El estado nunca depende solo del color: siempre va con texto.
+- **Fuente**: del sistema, Atkinson Hyperlegible (baja visión) u OpenDyslexic (dislexia). Se sirven desde el proyecto, licencia SIL OFL (`public/fonts/`). El beneficio de OpenDyslexic varía entre personas y no está probado para todas.
+- **Tamaño del texto**: del 80 % al 200 %.
+- **Lectura cómoda** y **mostrar solo lo que hay que corregir**: más espacio entre líneas, palabras y letras, y menos tarjetas. Son ayudas pensadas para TDAH, no una "fuente para TDAH", que no existe.
+
+No probado: estas opciones no se han validado con personas con dislexia, TDAH, daltonismo ni usuarias de lector de pantalla.
+
 ## Alcance del piloto
 
 - No evalúa contraste de color ni el orden de lectura real; solo la presencia y coherencia de la estructura.

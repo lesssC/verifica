@@ -1,31 +1,78 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="light" data-palette="standard" data-font="system" data-comfort="off" data-focus="off">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
   <title>Verifica — Validador de accesibilidad de PDFs</title>
   <link rel="icon" href="data:,">
+  <script src="/prefs-boot.js"></script>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <a class="skip" id="skip" href="#resultado-titulo" hidden>Ir al resultado</a>
+  <a class="skip" id="skip" href="#resultado-titulo" hidden data-i18n="skip">Ir al resultado</a>
   <header>
     <h1>Verifica</h1>
-    <p>Revisa si un PDF institucional es accesible para lectores de pantalla antes de publicarlo.</p>
+    <p data-i18n="intro">Revisa si un PDF institucional es accesible para lectores de pantalla antes de publicarlo.</p>
+    <details id="prefs" class="prefs">
+      <summary data-i18n="prefs.title">Preferencias de lectura</summary>
+      <form id="prefs-form" novalidate>
+        <fieldset>
+          <legend data-i18n="prefs.lang">Idioma</legend>
+          <label class="opt"><input type="radio" name="lang" value="es"> Español</label>
+          <label class="opt"><input type="radio" name="lang" value="en"> English</label>
+        </fieldset>
+        <fieldset>
+          <legend data-i18n="prefs.theme">Tema</legend>
+          <label class="opt"><input type="radio" name="theme" value="system"> <span data-i18n="theme.system">Del sistema</span></label>
+          <label class="opt"><input type="radio" name="theme" value="light"> <span data-i18n="theme.light">Claro</span></label>
+          <label class="opt"><input type="radio" name="theme" value="dark"> <span data-i18n="theme.dark">Oscuro</span></label>
+        </fieldset>
+        <fieldset>
+          <legend data-i18n="prefs.palette">Colores de estado</legend>
+          <label class="opt"><input type="radio" name="palette" value="standard"> <span data-i18n="palette.standard">Estándar</span></label>
+          <label class="opt"><input type="radio" name="palette" value="cvd"> <span data-i18n="palette.cvd">Apta para daltonismo</span></label>
+        </fieldset>
+        <fieldset>
+          <legend data-i18n="prefs.font">Fuente</legend>
+          <label class="opt"><input type="radio" name="font" value="system" aria-describedby="font-hint"> <span data-i18n="font.system">Del sistema</span></label>
+          <label class="opt"><input type="radio" name="font" value="atkinson" aria-describedby="font-hint"> <span data-i18n="font.atkinson">Atkinson Hyperlegible</span></label>
+          <label class="opt"><input type="radio" name="font" value="dyslexic" aria-describedby="font-hint"> <span data-i18n="font.dyslexic">OpenDyslexic</span></label>
+          <p id="font-hint" class="hint" data-i18n="font.hint"></p>
+        </fieldset>
+        <fieldset>
+          <legend data-i18n="prefs.size">Tamaño del texto</legend>
+          <div class="size">
+            <button type="button" id="size-dec" class="btn-2" data-i18n-label="size.dec" aria-label="Reducir el tamaño del texto">A−</button>
+            <output id="size-out" for="size-dec size-inc" aria-live="polite">100 %</output>
+            <button type="button" id="size-inc" class="btn-2" data-i18n-label="size.inc" aria-label="Aumentar el tamaño del texto">A+</button>
+            <button type="button" id="size-reset" class="btn-2" data-i18n="size.reset">Restablecer tamaño</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend data-i18n="prefs.comfort">Lectura cómoda</legend>
+          <label class="opt"><input type="checkbox" name="comfort" aria-describedby="comfort-hint"> <span data-i18n="prefs.comfort">Lectura cómoda</span></label>
+          <p id="comfort-hint" class="hint" data-i18n="comfort.hint"></p>
+          <label class="opt"><input type="checkbox" name="focus" aria-describedby="focus-hint"> <span data-i18n="prefs.focus">Mostrar solo lo que hay que corregir</span></label>
+          <p id="focus-hint" class="hint" data-i18n="focus.hint"></p>
+        </fieldset>
+        <button type="button" id="prefs-reset" class="btn-2" data-i18n="prefs.reset">Restablecer preferencias</button>
+      </form>
+    </details>
   </header>
   <main>
     <noscript><p class="error-msg">Verifica necesita JavaScript activado para analizar documentos.</p></noscript>
     <form id="form" novalidate>
-      <label for="archivo">Documento PDF</label>
-      <p id="ayuda" class="hint">Solo archivos PDF, hasta 20 MB.</p>
+      <label for="archivo" data-i18n="file.label">Documento PDF</label>
+      <p id="ayuda" class="hint" data-i18n="file.hint">Solo archivos PDF, hasta 20 MB.</p>
       <input id="archivo" name="archivo" type="file" accept="application/pdf,.pdf" required aria-describedby="ayuda archivo-error">
       <p id="archivo-error" class="error-msg" hidden></p>
-      <button type="submit" id="enviar">Verificar documento</button>
+      <button type="submit" id="enviar" data-i18n="btn.verify">Verificar documento</button>
     </form>
     <p id="estado" class="sr-only" role="status"></p>
     <section id="resultado" aria-busy="false"></section>
   </main>
-  <footer><p>Piloto de Verifica · criterios basados en WCAG 2.1 y PDF/UA</p></footer>
+  <footer><p data-i18n="footer">Piloto de Verifica · criterios basados en WCAG 2.1 y PDF/UA</p></footer>
   <script src="/app.js" type="module"></script>
 </body>
 </html>
