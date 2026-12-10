@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "test": "vitest run",
+    "predev": "npm run build:web",
     "dev": "tsx src/server.ts",
+    "build:web": "esbuild src/browser.ts --bundle --format=esm --platform=browser --target=es2022 --minify --outfile=public/vendor/analyzer.js && cp node_modules/pdfjs-dist/build/pdf.worker.min.mjs public/vendor/pdf.worker.js",
     "fixtures": "tsx scripts/make-fixtures.ts",
     "typecheck": "tsc --noEmit"
   },
@@ -19,6 +21,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"

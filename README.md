@@ -71,6 +71,15 @@ No probado: estas opciones no se han validado con personas con dislexia, TDAH, d
 - Ejecutar la imagen: `docker run -p 3000:3000 ghcr.io/lesssc/verifica:latest`.
 - Aún no hay despliegue automático a un servidor: la imagen queda lista para desplegarse donde se elija.
 
+## Publicación como página (GitHub Pages)
+
+La interfaz también se publica como sitio estático (`.github/workflows/pages.yml`, al fusionar en `main`). Ahí **el análisis corre en el navegador**: `pdf-lib` y `pdf.js` se empaquetan con esbuild (`npm run build:web` → `public/vendor/`, no versionado) y el PDF no se envía a ningún servidor.
+
+- La lógica es la misma que usa el servidor (`src/core.ts`); se comprobó que el informe es idéntico en ambos caminos, en español e inglés, con los 4 PDFs de `fixtures/` y dos PDFs reales.
+- El servidor Node y la imagen Docker siguen disponibles; la interfaz también analiza en el navegador cuando se sirve desde ellos, y `POST /api/verify` queda como API para integrar con otros sistemas.
+- Límite: PDFs muy grandes pueden tardar en equipos modestos; el análisis tiene un tiempo máximo de 90 s.
+- Para probar en local: `npm run dev` (compila el paquete del navegador antes de arrancar).
+
 ## Alcance del piloto
 
 - No evalúa contraste de color ni el orden de lectura real; solo la presencia y coherencia de la estructura.

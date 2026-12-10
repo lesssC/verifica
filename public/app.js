@@ -14,6 +14,20 @@ const live = document.getElementById("estado");
 const skip = document.getElementById("skip");
 const LABEL = { pass: "label.pass", fail: "label.fail", "n/a": "label.na" };
 let busy = false;
+let analyzerPromise = null;
+
+/** El análisis corre en este navegador: el PDF no se envía a ningún servidor. */
+async function analyze(file) {
+  analyzerPromise ??= import("./vendor/analyzer.js");
+  let mod;
+  try {
+    mod = await analyzerPromise;
+  } catch {
+    analyzerPromise = null;
+    throw Object.assign(new Error(t("err.generic")), { handled: true });
+  }
+  return mod.verify(new Uint8Array(await file.arrayBuffer()), getLang());
+}
 let last = null; // último informe, para volver a dibujarlo al cambiar de idioma
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -71,14 +85,6 @@ function showError(msg) {
   skip.hidden = true;
 }
 
-function messageFor(status, serverMsg) {
-  if (serverMsg) return serverMsg;
-  if (status === 413) return t("err.tooLarge");
-  if (status === 429) return t("err.rate");
-  if (status >= 500) return t("err.server");
-  return t("err.generic");
-}
-
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   if (busy) return;
@@ -99,23 +105,17 @@ form.addEventListener("submit", async (e) => {
   skip.hidden = true;
   live.textContent = t("live.analyzing");
 
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
+  let timer;
   try {
-    const resp = await fetch(`/api/verify?lang=${getLang()}`, { method: "POST", headers: { "content-type": "application/pdf" }, body: file, signal: ctrl.signal });
-    let data = null;
-    try {
-      data = await resp.json();
-    } catch {
-      /* respuesta sin JSON */
-    }
-    if (!resp.ok || !data) throw Object.assign(new Error(messageFor(resp.status, data?.error)), { handled: true });
+    const data = await Promise.race([
+      analyze(file),
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(Object.assign(new Error(t("err.timeout")), { handled: true })), TIMEOUT_MS);
+      }),
+    ]);
     render(data, file.name);
   } catch (err) {
-    let msg = err.message;
-    if (err.name === "AbortError") msg = t("err.timeout");
-    else if (!err.handled) msg = t("err.network");
-    showError(msg);
+    showError(err.handled ? err.message : err.message || t("err.generic"));
     live.textContent = ""; // el role="alert" del mensaje ya lo anuncia
   } finally {
     clearTimeout(timer);
@@ -138,8 +138,7 @@ initPreferences({
     const file = input.files[0];
     if (!file) return render(last.r, last.fileName, { announce: false });
     try {
-      const resp = await fetch(`/api/verify?lang=${getLang()}`, { method: "POST", headers: { "content-type": "application/pdf" }, body: file });
-      if (resp.ok) render(await resp.json(), file.name, { announce: false });
+      render(await analyze(file), file.name, { announce: false });
     } catch {
       render(last.r, last.fileName, { announce: false });
     }
