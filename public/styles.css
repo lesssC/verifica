@@ -70,10 +70,10 @@
 }
 
 /* Fuentes y tamaño. El tamaño escala todo porque la interfaz usa rem. */
-@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap; src: url("/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); }
-@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap; src: url("/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); }
-@font-face { font-family: "OpenDyslexic"; font-weight: 400; font-display: swap; src: url("/fonts/opendyslexic-latin-400-normal.woff2") format("woff2"); }
-@font-face { font-family: "OpenDyslexic"; font-weight: 700; font-display: swap; src: url("/fonts/opendyslexic-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap; src: url("fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap; src: url("fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "OpenDyslexic"; font-weight: 400; font-display: swap; src: url("fonts/opendyslexic-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "OpenDyslexic"; font-weight: 700; font-display: swap; src: url("fonts/opendyslexic-latin-700-normal.woff2") format("woff2"); }
 html { font-size: calc(var(--scale) * 1%); }
 :root { --font: system-ui, sans-serif; }
 :root[data-font="atkinson"] { --font: "Atkinson Hyperlegible", system-ui, sans-serif; }
