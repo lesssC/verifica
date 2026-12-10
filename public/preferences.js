@@ -98,10 +98,6 @@ export function initPreferences({ onLangChange }) {
   form.addEventListener("submit", (e) => e.preventDefault());
   dec.addEventListener("click", () => step(-1));
   inc.addEventListener("click", () => step(1));
-  document.getElementById("size-reset").addEventListener("click", () => {
-    prefs = { ...prefs, size: 100 };
-    commit();
-  });
   document.getElementById("prefs-reset").addEventListener("click", () => {
     const before = effectiveLang();
     prefs = { ...DEFAULTS };

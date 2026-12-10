@@ -17,46 +17,58 @@
     <details id="prefs" class="prefs">
       <summary data-i18n="prefs.title">Preferencias de lectura</summary>
       <form id="prefs-form" novalidate>
-        <fieldset>
+        <fieldset class="row">
           <legend data-i18n="prefs.lang">Idioma</legend>
-          <label class="opt"><input type="radio" name="lang" value="es"> Español</label>
-          <label class="opt"><input type="radio" name="lang" value="en"> English</label>
-        </fieldset>
-        <fieldset>
-          <legend data-i18n="prefs.theme">Tema</legend>
-          <label class="opt"><input type="radio" name="theme" value="system"> <span data-i18n="theme.system">Del sistema</span></label>
-          <label class="opt"><input type="radio" name="theme" value="light"> <span data-i18n="theme.light">Claro</span></label>
-          <label class="opt"><input type="radio" name="theme" value="dark"> <span data-i18n="theme.dark">Oscuro</span></label>
-        </fieldset>
-        <fieldset>
-          <legend data-i18n="prefs.palette">Colores de estado</legend>
-          <label class="opt"><input type="radio" name="palette" value="standard"> <span data-i18n="palette.standard">Estándar</span></label>
-          <label class="opt"><input type="radio" name="palette" value="cvd"> <span data-i18n="palette.cvd">Apta para daltonismo</span></label>
-        </fieldset>
-        <fieldset>
-          <legend data-i18n="prefs.font">Fuente</legend>
-          <label class="opt"><input type="radio" name="font" value="system" aria-describedby="font-hint"> <span data-i18n="font.system">Del sistema</span></label>
-          <label class="opt"><input type="radio" name="font" value="atkinson" aria-describedby="font-hint"> <span data-i18n="font.atkinson">Atkinson Hyperlegible</span></label>
-          <label class="opt"><input type="radio" name="font" value="dyslexic" aria-describedby="font-hint"> <span data-i18n="font.dyslexic">OpenDyslexic</span></label>
-          <p id="font-hint" class="hint" data-i18n="font.hint"></p>
-        </fieldset>
-        <fieldset>
-          <legend data-i18n="prefs.size">Tamaño del texto</legend>
-          <div class="size">
-            <button type="button" id="size-dec" class="btn-2" data-i18n-label="size.dec" aria-label="Reducir el tamaño del texto">A−</button>
-            <output id="size-out" for="size-dec size-inc" aria-live="polite">100 %</output>
-            <button type="button" id="size-inc" class="btn-2" data-i18n-label="size.inc" aria-label="Aumentar el tamaño del texto">A+</button>
-            <button type="button" id="size-reset" class="btn-2" data-i18n="size.reset">Restablecer tamaño</button>
+          <div class="seg">
+            <label><input type="radio" name="lang" value="es"><span>Español</span></label>
+            <label><input type="radio" name="lang" value="en"><span>English</span></label>
           </div>
         </fieldset>
-        <fieldset>
-          <legend data-i18n="prefs.comfort">Lectura cómoda</legend>
-          <label class="opt"><input type="checkbox" name="comfort" aria-describedby="comfort-hint"> <span data-i18n="prefs.comfort">Lectura cómoda</span></label>
-          <p id="comfort-hint" class="hint" data-i18n="comfort.hint"></p>
-          <label class="opt"><input type="checkbox" name="focus" aria-describedby="focus-hint"> <span data-i18n="prefs.focus">Mostrar solo lo que hay que corregir</span></label>
-          <p id="focus-hint" class="hint" data-i18n="focus.hint"></p>
+        <fieldset class="row">
+          <legend data-i18n="prefs.theme">Tema</legend>
+          <div class="seg">
+            <label><input type="radio" name="theme" value="system"><span data-i18n="theme.system">Sistema</span></label>
+            <label><input type="radio" name="theme" value="light"><span data-i18n="theme.light">Claro</span></label>
+            <label><input type="radio" name="theme" value="dark"><span data-i18n="theme.dark">Oscuro</span></label>
+          </div>
         </fieldset>
-        <button type="button" id="prefs-reset" class="btn-2" data-i18n="prefs.reset">Restablecer preferencias</button>
+        <fieldset class="row">
+          <legend data-i18n="prefs.palette">Colores de estado</legend>
+          <div class="seg">
+            <label><input type="radio" name="palette" value="standard" aria-describedby="palette-hint"><span data-i18n="palette.standard">Estándar</span></label>
+            <label><input type="radio" name="palette" value="cvd" aria-describedby="palette-hint"><span data-i18n="palette.cvd">Daltonismo</span></label>
+          </div>
+          <p id="palette-hint" class="hint" data-i18n="palette.hint"></p>
+        </fieldset>
+        <fieldset class="row">
+          <legend data-i18n="prefs.font">Fuente</legend>
+          <div class="seg">
+            <label><input type="radio" name="font" value="system" aria-describedby="font-hint"><span data-i18n="font.system">Sistema</span></label>
+            <label><input type="radio" name="font" value="atkinson" aria-describedby="font-hint"><span data-i18n="font.atkinson">Atkinson</span></label>
+            <label><input type="radio" name="font" value="dyslexic" aria-describedby="font-hint"><span data-i18n="font.dyslexic">OpenDyslexic</span></label>
+          </div>
+          <p id="font-hint" class="hint" data-i18n="font.hint"></p>
+        </fieldset>
+        <div class="row" role="group" aria-labelledby="size-label">
+          <span id="size-label" class="row-label" data-i18n="prefs.size">Tamaño del texto</span>
+          <div class="size">
+            <button type="button" id="size-dec" class="btn-2" aria-label="Reducir el tamaño del texto" data-i18n-label="size.dec">A−</button>
+            <output id="size-out" for="size-dec size-inc" aria-live="polite">100 %</output>
+            <button type="button" id="size-inc" class="btn-2" aria-label="Aumentar el tamaño del texto" data-i18n-label="size.inc">A+</button>
+          </div>
+        </div>
+        <div class="row" role="group" aria-labelledby="read-label">
+          <span id="read-label" class="row-label" data-i18n="prefs.reading">Lectura</span>
+          <div class="checks">
+            <label class="opt"><input type="checkbox" name="comfort" aria-describedby="comfort-hint"> <span data-i18n="prefs.comfort">Lectura cómoda</span></label>
+            <p id="comfort-hint" class="hint" data-i18n="comfort.hint"></p>
+            <label class="opt"><input type="checkbox" name="focus" aria-describedby="focus-hint"> <span data-i18n="prefs.focus">Solo lo que hay que corregir</span></label>
+            <p id="focus-hint" class="hint" data-i18n="focus.hint"></p>
+          </div>
+        </div>
+        <div class="prefs-foot">
+          <button type="button" id="prefs-reset" class="btn-2" data-i18n="prefs.reset">Restablecer todo</button>
+        </div>
       </form>
     </details>
   </header>
