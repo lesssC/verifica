@@ -36,7 +36,7 @@ La propia interfaz apunta a WCAG 2.1 AA. Esto es lo que se ha comprobado y lo qu
 | Fecha | Herramienta | Qué se comprobó | Resultado |
 |---|---|---|---|
 | 2026-12-04 | Narrador de Windows (Win + Ctrl + Enter), solo con teclado | La pantalla de verificar se escucha y, al terminar, el foco pasa al resultado y este se escucha | Correcto |
-| 2026-12-10 | Narrador de Windows, interfaz actual con el engranaje y el panel de preferencias | Uso con el Narrador tras agregar el panel de preferencias | Correcto, según la persona que lo probó (detalle de lo anunciado no registrado) |
+| 2026-12-10 | Narrador de Windows, NVDA y JAWS, solo con teclado | Subir un PDF y escuchar el resultado; abrir el engranaje y el panel de preferencias; navegar con teclado por toda la página | Correcto, según la persona que lo probó (detalle de lo anunciado no registrado) |
 
 **Comprobaciones automáticas y de render** (Chromium, tema claro y oscuro)
 
@@ -48,7 +48,7 @@ La propia interfaz apunta a WCAG 2.1 AA. Esto es lo que se ha comprobado y lo qu
 
 **Todavía no probado**
 
-- NVDA, JAWS y VoiceOver. El Narrador de Windows no sustituye a los lectores que usa la mayoría de personas con discapacidad visual.
+- VoiceOver (macOS e iOS). Las pruebas con lectores de pantalla las hizo la autora del proyecto, no personas usuarias de lector de pantalla en su día a día.
 - Dispositivos móviles reales (solo se emuló en el navegador).
 - Pruebas con estudiantes con discapacidad visual.
 
