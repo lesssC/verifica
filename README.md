@@ -36,6 +36,7 @@ La propia interfaz apunta a WCAG 2.1 AA. Esto es lo que se ha comprobado y lo qu
 | Fecha | Herramienta | Qué se comprobó | Resultado |
 |---|---|---|---|
 | 2026-12-04 | Narrador de Windows (Win + Ctrl + Enter), solo con teclado | La pantalla de verificar se escucha y, al terminar, el foco pasa al resultado y este se escucha | Correcto |
+| 2026-12-10 | Narrador de Windows, interfaz actual con el engranaje y el panel de preferencias | Uso con el Narrador tras agregar el panel de preferencias | Correcto, según la persona que lo probó (detalle de lo anunciado no registrado) |
 
 **Comprobaciones automáticas y de render** (Chromium, tema claro y oscuro)
 
