@@ -1,31 +1,124 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="light" data-palette="standard" data-font="system" data-comfort="off" data-focus="off">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
   <title>Verifica — Validador de accesibilidad de PDFs</title>
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script src="prefs-boot.js"></script>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip" id="skip" href="#resultado-titulo" hidden>Ir al resultado</a>
-  <header>
-    <h1>Verifica</h1>
-    <p>Revisa si un PDF institucional es accesible para lectores de pantalla antes de publicarlo.</p>
+  <a class="skip" id="skip" href="#resultado-titulo" hidden data-i18n="skip">Ir al resultado</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M19.29 10.72 L21.94 10.87 L21.94 13.13 L19.29 13.28 L18.06 16.24 L19.83 18.23 L18.23 19.83 L16.24 18.06 L13.28 19.29 L13.13 21.94 L10.87 21.94 L10.72 19.29 L7.76 18.06 L5.77 19.83 L4.17 18.23 L5.94 16.24 L4.71 13.28 L2.06 13.13 L2.06 10.87 L4.71 10.72 L5.94 7.76 L4.17 5.77 L5.77 4.17 L7.76 5.94 L10.72 4.71 L10.87 2.06 L13.13 2.06 L13.28 4.71 L16.24 5.94 L18.23 4.17 L19.83 5.77 L18.06 7.76Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 2.5v19a9.5 9.5 0 0 0 0-19z" fill="currentColor"/></symbol>
+<symbol id="i-dots" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6"/><circle cx="12" cy="12" r="2.6"/><circle cx="18" cy="12" r="2.6"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></symbol>
+<symbol id="i-textsize" viewBox="0 0 24 24"><path d="M2.5 20l4-10 4 10M4 16.5h5M12.5 20l5-14 5 14M14.3 15.5h6.4"/></symbol>
+<symbol id="i-spacing" viewBox="0 0 24 24"><path d="M5 4v16M2.8 6.5L5 4l2.2 2.5M2.8 17.5L5 20l2.2-2.5M11 7h10M11 12h10M11 17h10"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8.2V19l-4-2v-3.8z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M2 5.5C5 4 8.500 4.200 12 6.500c3.500-2.300 7-2.500 10-1V19c-3-1.500-6.500-1.300-10 1-3.500-2.300-7-2.500-10-1z"/><path d="M12 6.500V20"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/></symbol>
+<symbol id="i-logo" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="var(--action)" stroke="none"/><path d="M8 5.5h5.5l3 3v10H8z" fill="none" stroke="var(--on-action)" stroke-width="1.6"/><path d="M10.2 13.2l1.8 1.8 3.2-3.4" fill="none" stroke="var(--on-action)" stroke-width="1.6"/></symbol>
+  </defs></svg>
+
+  <header class="bar">
+    <div class="wrap bar-in">
+      <a class="brand" href="./"><svg class="logo" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg><span>Verifica</span></a>
+      <button type="button" id="prefs-toggle" class="gear" aria-expanded="false" aria-controls="prefs" aria-label="Preferencias de lectura" data-i18n-label="prefs.title"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-gear"/></svg></button>
+
+      <section id="prefs" class="prefs" aria-labelledby="prefs-title" hidden>
+        <div class="prefs-head">
+          <p id="prefs-title" class="prefs-title" tabindex="-1" data-i18n="prefs.title">Preferencias de lectura</p>
+          <button type="button" id="prefs-close" class="btn-2 icon-only" aria-label="Cerrar" data-i18n-label="prefs.close"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
+        </div>
+        <form id="prefs-form" novalidate>
+          <fieldset class="row">
+            <legend><svg class="i" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg><span data-i18n="prefs.lang">Idioma</span></legend>
+            <div class="seg">
+            <label><input type="radio" name="lang" value="es"><span class="o"><span class="code" aria-hidden="true">ES</span><span class="t">Español</span></span></label>
+            <label><input type="radio" name="lang" value="en"><span class="o"><span class="code" aria-hidden="true">EN</span><span class="t">English</span></span></label>
+            </div>
+          </fieldset>
+          <fieldset class="row">
+            <legend><svg class="i" aria-hidden="true" focusable="false"><use href="#i-contrast"/></svg><span data-i18n="prefs.theme">Tema</span></legend>
+            <div class="seg">
+            <label><input type="radio" name="theme" value="system"><span class="o"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-monitor"/></svg><span class="t" data-i18n="theme.system">Sistema</span></span></label>
+            <label><input type="radio" name="theme" value="light"><span class="o"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><span class="t" data-i18n="theme.light">Claro</span></span></label>
+            <label><input type="radio" name="theme" value="dark"><span class="o"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg><span class="t" data-i18n="theme.dark">Oscuro</span></span></label>
+            </div>
+          </fieldset>
+          <fieldset class="row">
+            <legend><svg class="i" aria-hidden="true" focusable="false"><use href="#i-dots"/></svg><span data-i18n="prefs.palette">Colores de estado</span></legend>
+            <div class="seg">
+            <label><input type="radio" name="palette" value="standard" aria-describedby="palette-hint"><span class="o"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-dots"/></svg><span class="t" data-i18n="palette.standard">Estándar</span></span></label>
+            <label><input type="radio" name="palette" value="cvd" aria-describedby="palette-hint"><span class="o"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg><span class="t" data-i18n="palette.cvd">Daltonismo</span></span></label>
+            </div>
+            <p id="palette-hint" class="hint" data-i18n="palette.hint"></p>
+          </fieldset>
+          <fieldset class="row">
+            <legend><svg class="i" aria-hidden="true" focusable="false"><use href="#i-type"/></svg><span data-i18n="prefs.font">Fuente</span></legend>
+            <div class="seg">
+            <label><input type="radio" name="font" value="system" aria-describedby="font-hint"><span class="o"><span class="aa" aria-hidden="true" data-sample="system">Aa</span><span class="t" data-i18n="font.system">Sistema</span></span></label>
+            <label><input type="radio" name="font" value="atkinson" aria-describedby="font-hint"><span class="o"><span class="aa" aria-hidden="true" data-sample="atkinson">Aa</span><span class="t" data-i18n="font.atkinson">Atkinson</span></span></label>
+            <label><input type="radio" name="font" value="dyslexic" aria-describedby="font-hint"><span class="o"><span class="aa" aria-hidden="true" data-sample="dyslexic">Aa</span><span class="t" data-i18n="font.dyslexic">OpenDyslexic</span></span></label>
+            </div>
+            <p id="font-hint" class="hint" data-i18n="font.hint"></p>
+          </fieldset>
+          <div class="row" role="group" aria-labelledby="size-label">
+            <span id="size-label" class="row-label"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-textsize"/></svg><span data-i18n="prefs.size">Tamaño del texto</span></span>
+            <div class="size">
+              <button type="button" id="size-dec" class="btn-2" aria-label="Reducir el tamaño del texto" data-i18n-label="size.dec"><span aria-hidden="true">A−</span></button>
+              <output id="size-out" for="size-dec size-inc" aria-live="polite">100 %</output>
+              <button type="button" id="size-inc" class="btn-2" aria-label="Aumentar el tamaño del texto" data-i18n-label="size.inc"><span aria-hidden="true">A+</span></button>
+            </div>
+          </div>
+          <div class="row" role="group" aria-labelledby="read-label">
+            <span id="read-label" class="row-label"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-book"/></svg><span data-i18n="prefs.reading">Lectura</span></span>
+            <div class="checks">
+              <label class="opt"><input type="checkbox" name="comfort" aria-describedby="comfort-hint"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-spacing"/></svg><span data-i18n="prefs.comfort">Lectura cómoda</span></label>
+              <p id="comfort-hint" class="hint" data-i18n="comfort.hint"></p>
+              <label class="opt"><input type="checkbox" name="focus" aria-describedby="focus-hint"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-filter"/></svg><span data-i18n="prefs.focus">Solo lo que hay que corregir</span></label>
+              <p id="focus-hint" class="hint" data-i18n="focus.hint"></p>
+            </div>
+          </div>
+          <div class="prefs-foot">
+            <button type="button" id="prefs-reset" class="btn-2"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-reset"/></svg><span data-i18n="prefs.reset">Restablecer todo</span></button>
+          </div>
+        </form>
+      </section>
+    </div>
   </header>
-  <main>
+
+  <main class="wrap">
+    <h1 data-i18n="hero.title">Comprueba la accesibilidad de tu PDF</h1>
+    <p class="lead" data-i18n="intro">Revisa si un PDF institucional es accesible para lectores de pantalla antes de publicarlo.</p>
     <noscript><p class="error-msg">Verifica necesita JavaScript activado para analizar documentos.</p></noscript>
     <form id="form" novalidate>
-      <label for="archivo">Documento PDF</label>
-      <p id="ayuda" class="hint">Solo archivos PDF, hasta 20 MB.</p>
+      <label for="archivo" data-i18n="file.label">Documento PDF</label>
+      <p id="ayuda" class="hint" data-i18n="file.hint">Solo archivos PDF, hasta 20 MB.</p>
       <input id="archivo" name="archivo" type="file" accept="application/pdf,.pdf" required aria-describedby="ayuda archivo-error">
       <p id="archivo-error" class="error-msg" hidden></p>
-      <button type="submit" id="enviar">Verificar documento</button>
+      <button type="submit" id="enviar" data-i18n="btn.verify">Verificar documento</button>
     </form>
     <p id="estado" class="sr-only" role="status"></p>
     <section id="resultado" aria-busy="false"></section>
   </main>
-  <footer><p>Piloto de Verifica · criterios basados en WCAG 2.1 y PDF/UA</p></footer>
-  <script src="/app.js" type="module"></script>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <a class="brand brand-sm" href="./"><svg class="logo" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg><span>Verifica</span></a>
+      <p data-i18n="footer">Piloto de Verifica · criterios basados en WCAG 2.1 y PDF/UA</p>
+      <p><a href="https://github.com/lesssC/verifica" data-i18n="footer.source">Código fuente</a></p>
+    </div>
+  </footer>
+  <script src="app.js" type="module"></script>
 </body>
 </html>
