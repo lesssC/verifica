@@ -66,10 +66,19 @@ No probado: estas opciones no se han validado con personas con dislexia, TDAH, d
 
 ## CI/CD
 
-- **CI** (`.github/workflows/ci.yml`): en cada PR hacia `main` y en cada push a `main` revisa tipos (`npm run typecheck`), corre las pruebas (`npm test`) y comprueba que la imagen Docker construye.
-- **CD** (`.github/workflows/cd.yml`): al fusionar en `main` construye la imagen y la publica en `ghcr.io/lesssc/verifica` con las etiquetas `latest` y `sha-<commit>`.
-- Ejecutar la imagen: `docker run -p 3000:3000 ghcr.io/lesssc/verifica:latest`.
-- Aún no hay despliegue automático a un servidor: la imagen queda lista para desplegarse donde se elija.
+Un solo repositorio, con workflows que se disparan según la parte que cambió (filtros por ruta, sin separar carpetas):
+
+| Cambia… | CI (en PR y en `main`) | CD (al fusionar en `main`) |
+|---|---|---|
+| `public/**`, `src/browser.ts` | tipos, pruebas y empaquetado del navegador | publica **GitHub Pages** |
+| `src/server.ts`, `Dockerfile`, `test/**`, `scripts/**`, `fixtures/**` | tipos, pruebas y construcción de la imagen Docker | publica la imagen en **ghcr.io** |
+| `src/core.ts`, `src/messages.ts`, `package*.json` (compartido) | todo lo anterior | ambos despliegues |
+| Solo documentación (`*.md`, `.impeccable/`) | no ejecuta nada | no despliega |
+
+- `ci.yml`: el job `changes` decide qué partes tocó el cambio y el job final **`CI`** siempre corre; falla solo si alguno de los jobs ejecutados falló. Ese es el chequeo para marcar como requerido en las reglas de `main`, porque los jobs omitidos por los filtros no lo bloquean.
+- `cd.yml`: construye y publica `ghcr.io/lesssc/verifica` con `latest` y `sha-<commit>`. Ejecutar la imagen: `docker run -p 3000:3000 ghcr.io/lesssc/verifica:latest`.
+- `pages.yml`: ver la sección siguiente. Ambos CD también se pueden lanzar a mano (`workflow_dispatch`).
+- Aún no hay despliegue automático del servidor a un host: la imagen queda lista para desplegarse donde se elija.
 
 ## Publicación como página (GitHub Pages)
 

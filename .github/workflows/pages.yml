@@ -1,9 +1,19 @@
 name: Pages
 
 # Publica la interfaz como sitio estático: el análisis del PDF corre en el navegador.
+# Solo si cambió el frontend (interfaz, análisis compartido, empaquetado o dependencias).
 on:
   push:
     branches: [main]
+    paths:
+      - 'public/**'
+      - 'src/browser.ts'
+      - 'src/core.ts'
+      - 'src/messages.ts'
+      - 'src/pdfjs-modules.d.ts'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
